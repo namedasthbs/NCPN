@@ -1,5 +1,7 @@
 # arXiv Submission Package — NCPN v2.5
 
+> Version source of truth: repo-root [`../VERSION`](../VERSION) (`MAJOR=2`, `MINOR=5`, release `verified-continual-compilation`).
+
 ## Submit these
 
 | File | Role |

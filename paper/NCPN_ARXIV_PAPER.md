@@ -1,16 +1,16 @@
 # Learning While Sleeping: Verified Continual Compilation for Efficient and Adaptive Tool-Using Language Models
 
+**NCPN version:** [`2.5`](../VERSION) (`MAJOR=2`, `MINOR=5`, `verified-continual-compilation`)
+
 **Author:** Harsha Tagore  
 **Date:** December 2026  
 **LaTeX (submit this):** [`ncpn_arxiv.tex`](ncpn_arxiv.tex)  
 **Evidence checklist:** [`../EVIDENCE_GAPS.md`](../EVIDENCE_GAPS.md) · [`../paper/ARXIV_SUBMISSION.md`](ARXIV_SUBMISSION.md)
 
 **Reproducible artifacts**
-- Multi-order + Wave-6: `ncpn/eval_v25_multiorder_and_wave6.py` → `results_v25_llm_multiorder.json`
-- Compute-matched rigor + live B=1: `ncpn/eval_v24_llm_rigor.py` → `results_v24_llm_rigor.json`
-- Verifier audit: `ncpn/llm_skill_verifier.py` → `results_v24_llm_audit.json`
-- τ-bench transfer: `ncpn/eval_tau_bench_ncpn.py` → `results_tau_bench_ncpn.json`
-- Vision boundary: `results_v24_vision_rigor.json`
+- Multi-order + Wave-6: `ncpn/eval_v25_multiorder_and_wave6.py` → `results/results_v25_llm_multiorder.json`
+- τ-bench transfer: `ncpn/eval_tau_bench_ncpn.py` → `results/results_tau_bench_ncpn.json`
+- Older rigor/audit/vision JSON: `archive/results/`
 
 ---
 

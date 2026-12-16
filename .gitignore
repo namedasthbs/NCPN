@@ -8,6 +8,7 @@ __pycache__/
 # Large external datasets & checkpoints
 data/
 checkpoints/
+checkpoints_tau/
 *.pt
 *.pth
 *.safetensors

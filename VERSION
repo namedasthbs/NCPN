@@ -1,0 +1,8 @@
+# NCPN release version (semver-lite: MAJOR.MINOR)
+# MAJOR — public thesis / architecture break
+# MINOR — evaluation suite, claim hygiene, or serving-loop change
+MAJOR=2
+MINOR=5
+VERSION=2.5
+RELEASE_NAME=verified-continual-compilation
+RELEASE_DATE=2026-12

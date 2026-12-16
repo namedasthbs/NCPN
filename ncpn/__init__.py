@@ -1,42 +1,22 @@
-"""Neuromodulated Core-Periphery Network (NCPN v2) package."""
+"""NCPN — verified continual compilation for tool-using language models.
 
-from ncpn.modules import (
-    GHRRBinding,
-    HRRBinding,
-    NCPNv2,
-    PeripheryEncoder,
-    RecurrentDeepCortex,
-    TopographicExpertCortex,
-    TwoTierHopfieldMemory,
-    compute_topoloss,
-    compute_v1_topology_loss,
-)
+Canonical version lives in the repo-root ``VERSION`` file (MAJOR.MINOR).
+"""
 
-from ncpn.models_real import (
-    DualNetModel,
-    FSCNetModel,
-    LeanNCPNConfig,
-    LeanNCPNv21,
-    MoDGateModel,
-    MonolithicCoreClassifier,
-    TitansMACModel,
+from ncpn.version import (
+    MAJOR,
+    MINOR,
+    RELEASE_DATE,
+    RELEASE_NAME,
+    __version__,
+    version_string,
 )
 
 __all__ = [
-    "GHRRBinding",
-    "HRRBinding",
-    "NCPNv2",
-    "PeripheryEncoder",
-    "RecurrentDeepCortex",
-    "TopographicExpertCortex",
-    "TwoTierHopfieldMemory",
-    "compute_topoloss",
-    "compute_v1_topology_loss",
-    "LeanNCPNConfig",
-    "LeanNCPNv21",
-    "MonolithicCoreClassifier",
-    "MoDGateModel",
-    "TitansMACModel",
-    "DualNetModel",
-    "FSCNetModel",
+    "MAJOR",
+    "MINOR",
+    "RELEASE_DATE",
+    "RELEASE_NAME",
+    "__version__",
+    "version_string",
 ]

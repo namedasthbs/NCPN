@@ -1,9 +1,11 @@
 # Evidence Gaps Checklist (NCPN v2.5 → Strong arXiv / Conference)
 
+> Version source of truth: [`VERSION`](VERSION) (`MAJOR=2`, `MINOR=5`).
+
 **Purpose:** Map P0/P1 evidence needs against what the repo already has, what automated checks just verified, and what is still missing before strongest claims are safe.
 
 **Audit artifact:** `data/evidence_gap_audit.json` (generated 2026-12-08)  
-**Primary result artifacts:** `results_v25_llm_multiorder.json`, `results_v24_llm_rigor.json`, `results_v24_llm_audit.json`, `results_tau_bench_ncpn.json`
+**Primary result artifacts:** `results/results_v25_llm_multiorder.json`, `results/results_tau_bench_ncpn.json` (current); older dumps under `archive/results/`
 
 **Status legend**
 - ✅ Done / sufficient for honest arXiv with caveats
