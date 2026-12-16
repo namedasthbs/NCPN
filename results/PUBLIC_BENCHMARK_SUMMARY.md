@@ -13,7 +13,7 @@
 
 ## 2. 5-Shape Multi-Domain Policy-Shift Coverage (N = 100 Eval)
 
-| Policy-Shift Shape | Tools | Stale Student | Day-0 (Atomic Invalidation) | Post-Sleep NCPN v2.5 | Fast 0.5B Rate |
+| Policy-Shift Shape | Tools | Uncompiled Base 0.5B | Day-0 (Atomic Invalidation) | Post-Sleep NCPN v2.5 | Fast 0.5B Rate |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | `threshold_decrease` | `issue_refund` | 0.0% | 100.0% | **100.0%** | 60.0% |
 | `threshold_increase` | `scale_service` | 0.0% | 100.0% | **100.0%** | 100.0% |

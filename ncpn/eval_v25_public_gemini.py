@@ -478,7 +478,7 @@ def write_summary_md(res: Dict[str, Any]) -> None:
         "",
         "## 2. 5-Shape Multi-Domain Policy-Shift Coverage (N = 100 Eval)",
         "",
-        "| Policy-Shift Shape | Tools | Stale Student | Day-0 (Atomic Invalidation) | Post-Sleep NCPN v2.5 | Fast 0.5B Rate |",
+        "| Policy-Shift Shape | Tools | Uncompiled Base 0.5B | Day-0 (Atomic Invalidation) | Post-Sleep NCPN v2.5 | Fast 0.5B Rate |",
         "| :--- | :--- | :---: | :---: | :---: | :---: |",
     ]
     for sname, s in pol["per_shape"].items():
