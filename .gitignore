@@ -1,0 +1,33 @@
+# Python virtual environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Large external datasets & checkpoints
+data/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+
+# Vendored third-party clones (use upstream separately)
+external/
+
+# Run logs
+logs_*.txt
+
+# LaTeX auxiliary build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+*.swp

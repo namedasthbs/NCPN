@@ -1,0 +1,1499 @@
+{
+  "track_a_runs": {
+    "joint_oracle_seed0": {
+      "final_acc": 76.38,
+      "avg_inc_acc": 76.38,
+      "forgetting": 0.0,
+      "cortex_flops_pct": 100.0
+    },
+    "sequential_core_seed0": {
+      "final_acc": 11.67,
+      "avg_inc_acc": 29.58,
+      "forgetting": 92.5,
+      "cortex_flops_pct": 100.0
+    },
+    "ewc_core_seed0": {
+      "final_acc": 13.21,
+      "avg_inc_acc": 29.25,
+      "forgetting": 90.52,
+      "cortex_flops_pct": 100.0
+    },
+    "mod_gate_25_seed0": {
+      "final_acc": 63.91,
+      "avg_inc_acc": 76.38,
+      "forgetting": 31.09,
+      "pre_novel_acc": 0.0,
+      "pre_novel_gate": 25.0,
+      "cortex_flops_pct": 25.0
+    },
+    "titans_mac_seed0": {
+      "final_acc": 48.24,
+      "avg_inc_acc": 66.19,
+      "forgetting": 46.77,
+      "pre_novel_acc": 0.0,
+      "pre_novel_gate": 100.0,
+      "cortex_flops_pct": 100.0
+    },
+    "dualnet_seed0": {
+      "final_acc": 57.44,
+      "avg_inc_acc": 72.65,
+      "forgetting": 39.26,
+      "cortex_flops_pct": 100.0
+    },
+    "fsc_net_seed0": {
+      "final_acc": 56.43,
+      "avg_inc_acc": 72.39,
+      "forgetting": 30.94,
+      "cortex_flops_pct": 100.0
+    },
+    "joint_oracle_seed1": {
+      "final_acc": 76.78,
+      "avg_inc_acc": 76.78,
+      "forgetting": 0.0,
+      "cortex_flops_pct": 100.0
+    },
+    "sequential_core_seed1": {
+      "final_acc": 9.32,
+      "avg_inc_acc": 27.77,
+      "forgetting": 93.64,
+      "cortex_flops_pct": 100.0
+    },
+    "ewc_core_seed1": {
+      "final_acc": 12.96,
+      "avg_inc_acc": 29.01,
+      "forgetting": 90.08,
+      "cortex_flops_pct": 100.0
+    },
+    "ncpn_v21_ours_seed0": {
+      "final_acc": 66.57,
+      "avg_inc_acc": 77.28,
+      "forgetting": 20.83,
+      "pre_novel_acc": 66.0,
+      "pre_novel_gate": 82.11,
+      "prior_pre_gate": 10.84,
+      "novel_gate_auroc": 93.63,
+      "post_novel_acc": 84.21,
+      "post_novel_gate": 4.28,
+      "cortex_flops_pct": 3.43,
+      "peri_only_final_acc": 66.58,
+      "core_only_final_acc": 65.37,
+      "cal_info": {
+        "auto_tau": 0.3259,
+        "cal_H_id_med": 0.0803,
+        "cal_H_ood_med": 0.6444
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 95.3,
+          "post_task_acc": 95.3,
+          "post_task_gate": 13.1,
+          "avg_seen_gate": 13.1
+        },
+        {
+          "task": 1,
+          "inc_acc": 86.8,
+          "post_task_acc": 92.1,
+          "post_task_gate": 7.2,
+          "avg_seen_gate": 9.3
+        },
+        {
+          "task": 2,
+          "inc_acc": 84.83,
+          "post_task_acc": 89.1,
+          "post_task_gate": 7.7,
+          "avg_seen_gate": 8.33
+        },
+        {
+          "task": 3,
+          "inc_acc": 80.22,
+          "post_task_acc": 79.7,
+          "post_task_gate": 6.5,
+          "avg_seen_gate": 7.02
+        },
+        {
+          "task": 4,
+          "inc_acc": 75.52,
+          "post_task_acc": 80.6,
+          "post_task_gate": 3.2,
+          "avg_seen_gate": 4.72
+        },
+        {
+          "task": 5,
+          "inc_acc": 74.1,
+          "post_task_acc": 85.3,
+          "post_task_gate": 3.5,
+          "avg_seen_gate": 4.23
+        },
+        {
+          "task": 6,
+          "inc_acc": 72.03,
+          "post_task_acc": 83.9,
+          "post_task_gate": 2.3,
+          "avg_seen_gate": 3.83
+        },
+        {
+          "task": 7,
+          "inc_acc": 69.17,
+          "post_task_acc": 79.8,
+          "post_task_gate": 3.2,
+          "avg_seen_gate": 3.78
+        },
+        {
+          "task": 8,
+          "inc_acc": 68.21,
+          "post_task_acc": 87.4,
+          "post_task_gate": 2.5,
+          "avg_seen_gate": 3.52
+        },
+        {
+          "task": 9,
+          "inc_acc": 66.57,
+          "post_task_acc": 80.0,
+          "post_task_gate": 2.4,
+          "avg_seen_gate": 3.43
+        }
+      ]
+    },
+    "ncpn_abl_noreplay_seed0": {
+      "final_acc": 32.25,
+      "avg_inc_acc": 51.96,
+      "forgetting": 64.86,
+      "pre_novel_acc": 66.58,
+      "pre_novel_gate": 83.17,
+      "prior_pre_gate": 11.9,
+      "novel_gate_auroc": 93.3,
+      "post_novel_acc": 90.1,
+      "post_novel_gate": 4.17,
+      "cortex_flops_pct": 4.76,
+      "peri_only_final_acc": 31.12,
+      "core_only_final_acc": 65.37,
+      "cal_info": {
+        "auto_tau": 0.3259,
+        "cal_H_id_med": 0.0803,
+        "cal_H_ood_med": 0.6444
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 95.3,
+          "post_task_acc": 95.3,
+          "post_task_gate": 13.1,
+          "avg_seen_gate": 13.1
+        },
+        {
+          "task": 1,
+          "inc_acc": 64.95,
+          "post_task_acc": 94.5,
+          "post_task_gate": 7.6,
+          "avg_seen_gate": 9.55
+        },
+        {
+          "task": 2,
+          "inc_acc": 66.1,
+          "post_task_acc": 90.6,
+          "post_task_gate": 7.9,
+          "avg_seen_gate": 9.57
+        },
+        {
+          "task": 3,
+          "inc_acc": 55.65,
+          "post_task_acc": 83.9,
+          "post_task_gate": 5.9,
+          "avg_seen_gate": 7.6
+        },
+        {
+          "task": 4,
+          "inc_acc": 53.66,
+          "post_task_acc": 83.7,
+          "post_task_gate": 3.3,
+          "avg_seen_gate": 5.8
+        },
+        {
+          "task": 5,
+          "inc_acc": 42.98,
+          "post_task_acc": 92.3,
+          "post_task_gate": 2.7,
+          "avg_seen_gate": 5.03
+        },
+        {
+          "task": 6,
+          "inc_acc": 42.59,
+          "post_task_acc": 89.9,
+          "post_task_gate": 2.5,
+          "avg_seen_gate": 5.13
+        },
+        {
+          "task": 7,
+          "inc_acc": 34.08,
+          "post_task_acc": 89.9,
+          "post_task_gate": 3.1,
+          "avg_seen_gate": 4.69
+        },
+        {
+          "task": 8,
+          "inc_acc": 32.09,
+          "post_task_acc": 93.9,
+          "post_task_gate": 2.3,
+          "avg_seen_gate": 4.41
+        },
+        {
+          "task": 9,
+          "inc_acc": 32.25,
+          "post_task_acc": 92.2,
+          "post_task_gate": 2.2,
+          "avg_seen_gate": 4.76
+        }
+      ]
+    },
+    "ncpn_abl_nosngp_seed0": {
+      "final_acc": 66.8,
+      "avg_inc_acc": 77.33,
+      "forgetting": 19.82,
+      "pre_novel_acc": 54.21,
+      "pre_novel_gate": 70.58,
+      "prior_pre_gate": 18.86,
+      "novel_gate_auroc": 84.75,
+      "post_novel_acc": 83.41,
+      "post_novel_gate": 6.98,
+      "cortex_flops_pct": 15.77,
+      "peri_only_final_acc": 66.97,
+      "core_only_final_acc": 65.42,
+      "cal_info": {
+        "auto_tau": 0.3466,
+        "cal_H_id_med": 0.0573,
+        "cal_H_ood_med": 0.6649
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 95.7,
+          "post_task_acc": 95.7,
+          "post_task_gate": 8.5,
+          "avg_seen_gate": 8.5
+        },
+        {
+          "task": 1,
+          "inc_acc": 87.2,
+          "post_task_acc": 92.1,
+          "post_task_gate": 7.8,
+          "avg_seen_gate": 12.55
+        },
+        {
+          "task": 2,
+          "inc_acc": 84.93,
+          "post_task_acc": 89.5,
+          "post_task_gate": 7.3,
+          "avg_seen_gate": 16.4
+        },
+        {
+          "task": 3,
+          "inc_acc": 80.05,
+          "post_task_acc": 79.0,
+          "post_task_gate": 8.1,
+          "avg_seen_gate": 17.65
+        },
+        {
+          "task": 4,
+          "inc_acc": 75.44,
+          "post_task_acc": 80.6,
+          "post_task_gate": 7.2,
+          "avg_seen_gate": 17.9
+        },
+        {
+          "task": 5,
+          "inc_acc": 73.18,
+          "post_task_acc": 85.9,
+          "post_task_gate": 6.0,
+          "avg_seen_gate": 16.67
+        },
+        {
+          "task": 6,
+          "inc_acc": 71.91,
+          "post_task_acc": 81.9,
+          "post_task_gate": 6.2,
+          "avg_seen_gate": 17.64
+        },
+        {
+          "task": 7,
+          "inc_acc": 69.54,
+          "post_task_acc": 78.7,
+          "post_task_gate": 5.7,
+          "avg_seen_gate": 16.05
+        },
+        {
+          "task": 8,
+          "inc_acc": 68.58,
+          "post_task_acc": 85.2,
+          "post_task_gate": 6.4,
+          "avg_seen_gate": 17.38
+        },
+        {
+          "task": 9,
+          "inc_acc": 66.8,
+          "post_task_acc": 77.8,
+          "post_task_gate": 8.1,
+          "avg_seen_gate": 15.77
+        }
+      ]
+    },
+    "ncpn_abl_nocenter_seed0": {
+      "final_acc": 63.86,
+      "avg_inc_acc": 75.86,
+      "forgetting": 22.59,
+      "pre_novel_acc": 21.37,
+      "pre_novel_gate": 96.31,
+      "prior_pre_gate": 31.15,
+      "novel_gate_auroc": 92.5,
+      "post_novel_acc": 82.77,
+      "post_novel_gate": 1.79,
+      "cortex_flops_pct": 2.34,
+      "peri_only_final_acc": 63.85,
+      "core_only_final_acc": 59.43,
+      "cal_info": {
+        "auto_tau": 0.32,
+        "cal_H_id_med": 0.0763,
+        "cal_H_ood_med": 0.2408
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 97.0,
+          "post_task_acc": 97.0,
+          "post_task_gate": 3.0,
+          "avg_seen_gate": 3.0
+        },
+        {
+          "task": 1,
+          "inc_acc": 87.1,
+          "post_task_acc": 93.2,
+          "post_task_gate": 1.9,
+          "avg_seen_gate": 2.7
+        },
+        {
+          "task": 2,
+          "inc_acc": 84.27,
+          "post_task_acc": 89.5,
+          "post_task_gate": 2.1,
+          "avg_seen_gate": 2.6
+        },
+        {
+          "task": 3,
+          "inc_acc": 79.2,
+          "post_task_acc": 77.3,
+          "post_task_gate": 1.9,
+          "avg_seen_gate": 2.42
+        },
+        {
+          "task": 4,
+          "inc_acc": 73.92,
+          "post_task_acc": 77.1,
+          "post_task_gate": 2.0,
+          "avg_seen_gate": 2.34
+        },
+        {
+          "task": 5,
+          "inc_acc": 71.53,
+          "post_task_acc": 87.5,
+          "post_task_gate": 1.3,
+          "avg_seen_gate": 2.22
+        },
+        {
+          "task": 6,
+          "inc_acc": 68.73,
+          "post_task_acc": 83.7,
+          "post_task_gate": 1.3,
+          "avg_seen_gate": 2.13
+        },
+        {
+          "task": 7,
+          "inc_acc": 66.69,
+          "post_task_acc": 77.2,
+          "post_task_gate": 2.3,
+          "avg_seen_gate": 2.31
+        },
+        {
+          "task": 8,
+          "inc_acc": 66.32,
+          "post_task_acc": 83.9,
+          "post_task_gate": 1.4,
+          "avg_seen_gate": 2.26
+        },
+        {
+          "task": 9,
+          "inc_acc": 63.86,
+          "post_task_acc": 75.5,
+          "post_task_gate": 1.9,
+          "avg_seen_gate": 2.34
+        }
+      ]
+    },
+    "mod_gate_25_seed1": {
+      "final_acc": 65.24,
+      "avg_inc_acc": 75.06,
+      "forgetting": 29.1,
+      "pre_novel_acc": 0.0,
+      "pre_novel_gate": 25.0,
+      "cortex_flops_pct": 25.0
+    },
+    "titans_mac_seed1": {
+      "final_acc": 49.07,
+      "avg_inc_acc": 60.24,
+      "forgetting": 39.74,
+      "pre_novel_acc": 0.0,
+      "pre_novel_gate": 100.0,
+      "cortex_flops_pct": 100.0
+    },
+    "dualnet_seed1": {
+      "final_acc": 59.47,
+      "avg_inc_acc": 71.9,
+      "forgetting": 36.03,
+      "cortex_flops_pct": 100.0
+    },
+    "fsc_net_seed1": {
+      "final_acc": 57.56,
+      "avg_inc_acc": 69.88,
+      "forgetting": 28.86,
+      "cortex_flops_pct": 100.0
+    },
+    "ncpn_v21_ours_seed1": {
+      "final_acc": 67.72,
+      "avg_inc_acc": 75.77,
+      "forgetting": 20.38,
+      "pre_novel_acc": 66.73,
+      "pre_novel_gate": 85.44,
+      "prior_pre_gate": 12.3,
+      "novel_gate_auroc": 94.41,
+      "post_novel_acc": 85.73,
+      "post_novel_gate": 4.76,
+      "cortex_flops_pct": 3.96,
+      "peri_only_final_acc": 67.77,
+      "core_only_final_acc": 65.23,
+      "cal_info": {
+        "auto_tau": 0.32,
+        "cal_H_id_med": 0.0726,
+        "cal_H_ood_med": 0.5573
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 89.0,
+          "post_task_acc": 89.0,
+          "post_task_gate": 8.2,
+          "avg_seen_gate": 8.2
+        },
+        {
+          "task": 1,
+          "inc_acc": 85.15,
+          "post_task_acc": 90.7,
+          "post_task_gate": 5.8,
+          "avg_seen_gate": 7.1
+        },
+        {
+          "task": 2,
+          "inc_acc": 82.17,
+          "post_task_acc": 84.3,
+          "post_task_gate": 5.5,
+          "avg_seen_gate": 7.0
+        },
+        {
+          "task": 3,
+          "inc_acc": 77.95,
+          "post_task_acc": 84.4,
+          "post_task_gate": 6.8,
+          "avg_seen_gate": 6.42
+        },
+        {
+          "task": 4,
+          "inc_acc": 75.58,
+          "post_task_acc": 84.6,
+          "post_task_gate": 5.2,
+          "avg_seen_gate": 5.68
+        },
+        {
+          "task": 5,
+          "inc_acc": 73.63,
+          "post_task_acc": 85.0,
+          "post_task_gate": 3.5,
+          "avg_seen_gate": 5.1
+        },
+        {
+          "task": 6,
+          "inc_acc": 72.09,
+          "post_task_acc": 87.9,
+          "post_task_gate": 5.8,
+          "avg_seen_gate": 5.71
+        },
+        {
+          "task": 7,
+          "inc_acc": 67.61,
+          "post_task_acc": 83.5,
+          "post_task_gate": 3.2,
+          "avg_seen_gate": 4.28
+        },
+        {
+          "task": 8,
+          "inc_acc": 66.81,
+          "post_task_acc": 87.0,
+          "post_task_gate": 2.3,
+          "avg_seen_gate": 4.1
+        },
+        {
+          "task": 9,
+          "inc_acc": 67.72,
+          "post_task_acc": 84.2,
+          "post_task_gate": 4.7,
+          "avg_seen_gate": 3.96
+        }
+      ]
+    },
+    "ncpn_abl_noreplay_seed1": {
+      "final_acc": 34.43,
+      "avg_inc_acc": 47.67,
+      "forgetting": 62.04,
+      "pre_novel_acc": 67.52,
+      "pre_novel_gate": 86.66,
+      "prior_pre_gate": 13.45,
+      "novel_gate_auroc": 94.21,
+      "post_novel_acc": 90.41,
+      "post_novel_gate": 4.56,
+      "cortex_flops_pct": 4.73,
+      "peri_only_final_acc": 33.49,
+      "core_only_final_acc": 65.23,
+      "cal_info": {
+        "auto_tau": 0.32,
+        "cal_H_id_med": 0.0726,
+        "cal_H_ood_med": 0.5573
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 89.0,
+          "post_task_acc": 89.0,
+          "post_task_gate": 8.2,
+          "avg_seen_gate": 8.2
+        },
+        {
+          "task": 1,
+          "inc_acc": 69.35,
+          "post_task_acc": 92.6,
+          "post_task_gate": 6.1,
+          "avg_seen_gate": 8.0
+        },
+        {
+          "task": 2,
+          "inc_acc": 54.03,
+          "post_task_acc": 86.6,
+          "post_task_gate": 5.4,
+          "avg_seen_gate": 8.17
+        },
+        {
+          "task": 3,
+          "inc_acc": 44.7,
+          "post_task_acc": 89.8,
+          "post_task_gate": 6.5,
+          "avg_seen_gate": 6.85
+        },
+        {
+          "task": 4,
+          "inc_acc": 39.98,
+          "post_task_acc": 90.4,
+          "post_task_gate": 5.1,
+          "avg_seen_gate": 6.58
+        },
+        {
+          "task": 5,
+          "inc_acc": 44.6,
+          "post_task_acc": 89.5,
+          "post_task_gate": 3.5,
+          "avg_seen_gate": 6.23
+        },
+        {
+          "task": 6,
+          "inc_acc": 33.93,
+          "post_task_acc": 94.3,
+          "post_task_gate": 5.3,
+          "avg_seen_gate": 6.39
+        },
+        {
+          "task": 7,
+          "inc_acc": 37.55,
+          "post_task_acc": 89.2,
+          "post_task_gate": 3.0,
+          "avg_seen_gate": 5.28
+        },
+        {
+          "task": 8,
+          "inc_acc": 29.1,
+          "post_task_acc": 92.0,
+          "post_task_gate": 2.1,
+          "avg_seen_gate": 4.94
+        },
+        {
+          "task": 9,
+          "inc_acc": 34.43,
+          "post_task_acc": 89.3,
+          "post_task_gate": 4.0,
+          "avg_seen_gate": 4.73
+        }
+      ]
+    },
+    "ncpn_abl_nosngp_seed1": {
+      "final_acc": 66.92,
+      "avg_inc_acc": 75.4,
+      "forgetting": 19.33,
+      "pre_novel_acc": 58.72,
+      "pre_novel_gate": 79.0,
+      "prior_pre_gate": 20.92,
+      "novel_gate_auroc": 86.62,
+      "post_novel_acc": 83.89,
+      "post_novel_gate": 8.67,
+      "cortex_flops_pct": 18.29,
+      "peri_only_final_acc": 67.36,
+      "core_only_final_acc": 65.32,
+      "cal_info": {
+        "auto_tau": 0.32,
+        "cal_H_id_med": 0.0526,
+        "cal_H_ood_med": 0.6507
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 88.2,
+          "post_task_acc": 88.2,
+          "post_task_gate": 8.4,
+          "avg_seen_gate": 8.4
+        },
+        {
+          "task": 1,
+          "inc_acc": 85.4,
+          "post_task_acc": 90.5,
+          "post_task_gate": 9.4,
+          "avg_seen_gate": 16.3
+        },
+        {
+          "task": 2,
+          "inc_acc": 81.73,
+          "post_task_acc": 84.6,
+          "post_task_gate": 9.0,
+          "avg_seen_gate": 16.73
+        },
+        {
+          "task": 3,
+          "inc_acc": 77.65,
+          "post_task_acc": 84.2,
+          "post_task_gate": 10.8,
+          "avg_seen_gate": 17.2
+        },
+        {
+          "task": 4,
+          "inc_acc": 75.48,
+          "post_task_acc": 84.3,
+          "post_task_gate": 10.1,
+          "avg_seen_gate": 18.66
+        },
+        {
+          "task": 5,
+          "inc_acc": 73.07,
+          "post_task_acc": 81.3,
+          "post_task_gate": 9.7,
+          "avg_seen_gate": 19.18
+        },
+        {
+          "task": 6,
+          "inc_acc": 71.0,
+          "post_task_acc": 86.2,
+          "post_task_gate": 7.5,
+          "avg_seen_gate": 19.7
+        },
+        {
+          "task": 7,
+          "inc_acc": 67.75,
+          "post_task_acc": 80.2,
+          "post_task_gate": 7.1,
+          "avg_seen_gate": 16.19
+        },
+        {
+          "task": 8,
+          "inc_acc": 66.79,
+          "post_task_acc": 83.2,
+          "post_task_gate": 6.9,
+          "avg_seen_gate": 17.36
+        },
+        {
+          "task": 9,
+          "inc_acc": 66.92,
+          "post_task_acc": 80.5,
+          "post_task_gate": 7.5,
+          "avg_seen_gate": 18.29
+        }
+      ]
+    },
+    "ncpn_abl_nocenter_seed1": {
+      "final_acc": 64.75,
+      "avg_inc_acc": 74.53,
+      "forgetting": 21.73,
+      "pre_novel_acc": 24.64,
+      "pre_novel_gate": 97.24,
+      "prior_pre_gate": 32.82,
+      "novel_gate_auroc": 93.09,
+      "post_novel_acc": 83.7,
+      "post_novel_gate": 2.01,
+      "cortex_flops_pct": 2.44,
+      "peri_only_final_acc": 64.66,
+      "core_only_final_acc": 59.76,
+      "cal_info": {
+        "auto_tau": 0.32,
+        "cal_H_id_med": 0.0726,
+        "cal_H_ood_med": 0.125
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 89.8,
+          "post_task_acc": 89.8,
+          "post_task_gate": 2.5,
+          "avg_seen_gate": 2.5
+        },
+        {
+          "task": 1,
+          "inc_acc": 85.4,
+          "post_task_acc": 91.3,
+          "post_task_gate": 1.7,
+          "avg_seen_gate": 2.2
+        },
+        {
+          "task": 2,
+          "inc_acc": 82.7,
+          "post_task_acc": 86.0,
+          "post_task_gate": 1.6,
+          "avg_seen_gate": 2.23
+        },
+        {
+          "task": 3,
+          "inc_acc": 76.67,
+          "post_task_acc": 86.1,
+          "post_task_gate": 2.8,
+          "avg_seen_gate": 2.33
+        },
+        {
+          "task": 4,
+          "inc_acc": 73.66,
+          "post_task_acc": 83.2,
+          "post_task_gate": 2.0,
+          "avg_seen_gate": 2.3
+        },
+        {
+          "task": 5,
+          "inc_acc": 69.9,
+          "post_task_acc": 83.3,
+          "post_task_gate": 2.2,
+          "avg_seen_gate": 2.43
+        },
+        {
+          "task": 6,
+          "inc_acc": 69.67,
+          "post_task_acc": 87.1,
+          "post_task_gate": 1.9,
+          "avg_seen_gate": 2.47
+        },
+        {
+          "task": 7,
+          "inc_acc": 67.61,
+          "post_task_acc": 75.0,
+          "post_task_gate": 1.7,
+          "avg_seen_gate": 2.25
+        },
+        {
+          "task": 8,
+          "inc_acc": 65.12,
+          "post_task_acc": 84.9,
+          "post_task_gate": 2.0,
+          "avg_seen_gate": 2.18
+        },
+        {
+          "task": 9,
+          "inc_acc": 64.75,
+          "post_task_acc": 76.4,
+          "post_task_gate": 2.2,
+          "avg_seen_gate": 2.44
+        }
+      ]
+    },
+    "joint_oracle_seed2": {
+      "final_acc": 73.16,
+      "avg_inc_acc": 73.16,
+      "forgetting": 0.0,
+      "cortex_flops_pct": 100.0
+    },
+    "sequential_core_seed2": {
+      "final_acc": 9.2,
+      "avg_inc_acc": 26.86,
+      "forgetting": 92.27,
+      "cortex_flops_pct": 100.0
+    },
+    "ewc_core_seed2": {
+      "final_acc": 9.49,
+      "avg_inc_acc": 27.1,
+      "forgetting": 92.69,
+      "cortex_flops_pct": 100.0
+    },
+    "mod_gate_25_seed2": {
+      "final_acc": 64.89,
+      "avg_inc_acc": 75.7,
+      "forgetting": 29.93,
+      "pre_novel_acc": 0.0,
+      "pre_novel_gate": 25.0,
+      "cortex_flops_pct": 25.0
+    },
+    "titans_mac_seed2": {
+      "final_acc": 49.49,
+      "avg_inc_acc": 63.2,
+      "forgetting": 43.31,
+      "pre_novel_acc": 0.0,
+      "pre_novel_gate": 100.0,
+      "cortex_flops_pct": 100.0
+    },
+    "dualnet_seed2": {
+      "final_acc": 61.16,
+      "avg_inc_acc": 73.31,
+      "forgetting": 34.94,
+      "cortex_flops_pct": 100.0
+    },
+    "fsc_net_seed2": {
+      "final_acc": 56.71,
+      "avg_inc_acc": 67.69,
+      "forgetting": 27.84,
+      "cortex_flops_pct": 100.0
+    },
+    "ncpn_v21_ours_seed2": {
+      "final_acc": 67.29,
+      "avg_inc_acc": 76.29,
+      "forgetting": 21.26,
+      "pre_novel_acc": 70.01,
+      "pre_novel_gate": 84.97,
+      "prior_pre_gate": 11.67,
+      "novel_gate_auroc": 94.37,
+      "post_novel_acc": 86.54,
+      "post_novel_gate": 4.51,
+      "cortex_flops_pct": 3.11,
+      "peri_only_final_acc": 67.31,
+      "core_only_final_acc": 65.66,
+      "cal_info": {
+        "auto_tau": 0.3215,
+        "cal_H_id_med": 0.0808,
+        "cal_H_ood_med": 0.2827
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 85.3,
+          "post_task_acc": 85.3,
+          "post_task_gate": 7.5,
+          "avg_seen_gate": 7.5
+        },
+        {
+          "task": 1,
+          "inc_acc": 84.3,
+          "post_task_acc": 92.2,
+          "post_task_gate": 7.6,
+          "avg_seen_gate": 7.6
+        },
+        {
+          "task": 2,
+          "inc_acc": 83.07,
+          "post_task_acc": 88.3,
+          "post_task_gate": 6.6,
+          "avg_seen_gate": 7.3
+        },
+        {
+          "task": 3,
+          "inc_acc": 78.25,
+          "post_task_acc": 83.6,
+          "post_task_gate": 6.9,
+          "avg_seen_gate": 6.82
+        },
+        {
+          "task": 4,
+          "inc_acc": 76.16,
+          "post_task_acc": 88.4,
+          "post_task_gate": 3.9,
+          "avg_seen_gate": 5.9
+        },
+        {
+          "task": 5,
+          "inc_acc": 73.85,
+          "post_task_acc": 87.9,
+          "post_task_gate": 3.5,
+          "avg_seen_gate": 5.27
+        },
+        {
+          "task": 6,
+          "inc_acc": 73.73,
+          "post_task_acc": 90.2,
+          "post_task_gate": 3.2,
+          "avg_seen_gate": 4.71
+        },
+        {
+          "task": 7,
+          "inc_acc": 71.42,
+          "post_task_acc": 85.0,
+          "post_task_gate": 3.7,
+          "avg_seen_gate": 4.17
+        },
+        {
+          "task": 8,
+          "inc_acc": 69.51,
+          "post_task_acc": 81.9,
+          "post_task_gate": 3.3,
+          "avg_seen_gate": 3.43
+        },
+        {
+          "task": 9,
+          "inc_acc": 67.29,
+          "post_task_acc": 81.4,
+          "post_task_gate": 1.9,
+          "avg_seen_gate": 3.11
+        }
+      ]
+    },
+    "ncpn_abl_noreplay_seed2": {
+      "final_acc": 35.52,
+      "avg_inc_acc": 49.87,
+      "forgetting": 61.11,
+      "pre_novel_acc": 70.82,
+      "pre_novel_gate": 86.1,
+      "prior_pre_gate": 12.72,
+      "novel_gate_auroc": 94.16,
+      "post_novel_acc": 91.1,
+      "post_novel_gate": 4.39,
+      "cortex_flops_pct": 4.58,
+      "peri_only_final_acc": 34.46,
+      "core_only_final_acc": 65.66,
+      "cal_info": {
+        "auto_tau": 0.3215,
+        "cal_H_id_med": 0.0808,
+        "cal_H_ood_med": 0.2827
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 85.3,
+          "post_task_acc": 85.3,
+          "post_task_gate": 7.5,
+          "avg_seen_gate": 7.5
+        },
+        {
+          "task": 1,
+          "inc_acc": 64.15,
+          "post_task_acc": 92.9,
+          "post_task_gate": 7.4,
+          "avg_seen_gate": 7.7
+        },
+        {
+          "task": 2,
+          "inc_acc": 61.0,
+          "post_task_acc": 90.7,
+          "post_task_gate": 6.4,
+          "avg_seen_gate": 8.07
+        },
+        {
+          "task": 3,
+          "inc_acc": 52.9,
+          "post_task_acc": 86.7,
+          "post_task_gate": 7.3,
+          "avg_seen_gate": 7.37
+        },
+        {
+          "task": 4,
+          "inc_acc": 45.44,
+          "post_task_acc": 93.1,
+          "post_task_gate": 4.0,
+          "avg_seen_gate": 6.6
+        },
+        {
+          "task": 5,
+          "inc_acc": 40.03,
+          "post_task_acc": 95.3,
+          "post_task_gate": 3.1,
+          "avg_seen_gate": 5.72
+        },
+        {
+          "task": 6,
+          "inc_acc": 39.01,
+          "post_task_acc": 92.6,
+          "post_task_gate": 2.9,
+          "avg_seen_gate": 5.76
+        },
+        {
+          "task": 7,
+          "inc_acc": 37.8,
+          "post_task_acc": 91.0,
+          "post_task_gate": 3.2,
+          "avg_seen_gate": 5.34
+        },
+        {
+          "task": 8,
+          "inc_acc": 37.56,
+          "post_task_acc": 88.4,
+          "post_task_gate": 3.3,
+          "avg_seen_gate": 4.82
+        },
+        {
+          "task": 9,
+          "inc_acc": 35.52,
+          "post_task_acc": 89.2,
+          "post_task_gate": 1.9,
+          "avg_seen_gate": 4.58
+        }
+      ]
+    },
+    "ncpn_abl_nosngp_seed2": {
+      "final_acc": 66.85,
+      "avg_inc_acc": 76.48,
+      "forgetting": 22.5,
+      "pre_novel_acc": 46.27,
+      "pre_novel_gate": 55.19,
+      "prior_pre_gate": 11.18,
+      "novel_gate_auroc": 85.83,
+      "post_novel_acc": 87.21,
+      "post_novel_gate": 3.03,
+      "cortex_flops_pct": 7.86,
+      "peri_only_final_acc": 67.01,
+      "core_only_final_acc": 65.7,
+      "cal_info": {
+        "auto_tau": 0.4845,
+        "cal_H_id_med": 0.0542,
+        "cal_H_ood_med": 0.3103
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 86.1,
+          "post_task_acc": 86.1,
+          "post_task_gate": 4.1,
+          "avg_seen_gate": 4.1
+        },
+        {
+          "task": 1,
+          "inc_acc": 84.95,
+          "post_task_acc": 93.2,
+          "post_task_gate": 3.2,
+          "avg_seen_gate": 8.65
+        },
+        {
+          "task": 2,
+          "inc_acc": 83.13,
+          "post_task_acc": 89.5,
+          "post_task_gate": 3.8,
+          "avg_seen_gate": 9.77
+        },
+        {
+          "task": 3,
+          "inc_acc": 78.43,
+          "post_task_acc": 85.5,
+          "post_task_gate": 3.8,
+          "avg_seen_gate": 8.83
+        },
+        {
+          "task": 4,
+          "inc_acc": 76.08,
+          "post_task_acc": 88.9,
+          "post_task_gate": 2.6,
+          "avg_seen_gate": 9.62
+        },
+        {
+          "task": 5,
+          "inc_acc": 74.08,
+          "post_task_acc": 88.0,
+          "post_task_gate": 2.4,
+          "avg_seen_gate": 10.03
+        },
+        {
+          "task": 6,
+          "inc_acc": 73.89,
+          "post_task_acc": 89.7,
+          "post_task_gate": 4.5,
+          "avg_seen_gate": 11.83
+        },
+        {
+          "task": 7,
+          "inc_acc": 71.66,
+          "post_task_acc": 85.3,
+          "post_task_gate": 3.4,
+          "avg_seen_gate": 8.96
+        },
+        {
+          "task": 8,
+          "inc_acc": 69.59,
+          "post_task_acc": 84.0,
+          "post_task_gate": 1.7,
+          "avg_seen_gate": 8.79
+        },
+        {
+          "task": 9,
+          "inc_acc": 66.85,
+          "post_task_acc": 80.8,
+          "post_task_gate": 1.9,
+          "avg_seen_gate": 7.86
+        }
+      ]
+    },
+    "ncpn_abl_nocenter_seed2": {
+      "final_acc": 64.7,
+      "avg_inc_acc": 74.59,
+      "forgetting": 23.72,
+      "pre_novel_acc": 22.26,
+      "pre_novel_gate": 96.94,
+      "prior_pre_gate": 34.15,
+      "novel_gate_auroc": 92.43,
+      "post_novel_acc": 85.96,
+      "post_novel_gate": 2.08,
+      "cortex_flops_pct": 2.45,
+      "peri_only_final_acc": 64.73,
+      "core_only_final_acc": 58.98,
+      "cal_info": {
+        "auto_tau": 0.32,
+        "cal_H_id_med": 0.075,
+        "cal_H_ood_med": 0.1176
+      },
+      "trace": [
+        {
+          "task": 0,
+          "inc_acc": 86.9,
+          "post_task_acc": 86.9,
+          "post_task_gate": 2.4,
+          "avg_seen_gate": 2.4
+        },
+        {
+          "task": 1,
+          "inc_acc": 85.4,
+          "post_task_acc": 92.0,
+          "post_task_gate": 1.7,
+          "avg_seen_gate": 2.0
+        },
+        {
+          "task": 2,
+          "inc_acc": 82.4,
+          "post_task_acc": 89.3,
+          "post_task_gate": 2.2,
+          "avg_seen_gate": 2.13
+        },
+        {
+          "task": 3,
+          "inc_acc": 76.73,
+          "post_task_acc": 84.4,
+          "post_task_gate": 3.8,
+          "avg_seen_gate": 2.63
+        },
+        {
+          "task": 4,
+          "inc_acc": 73.82,
+          "post_task_acc": 89.8,
+          "post_task_gate": 2.1,
+          "avg_seen_gate": 2.44
+        },
+        {
+          "task": 5,
+          "inc_acc": 69.48,
+          "post_task_acc": 88.6,
+          "post_task_gate": 1.8,
+          "avg_seen_gate": 2.37
+        },
+        {
+          "task": 6,
+          "inc_acc": 71.24,
+          "post_task_acc": 89.8,
+          "post_task_gate": 2.1,
+          "avg_seen_gate": 2.6
+        },
+        {
+          "task": 7,
+          "inc_acc": 69.3,
+          "post_task_acc": 82.8,
+          "post_task_gate": 2.4,
+          "avg_seen_gate": 2.48
+        },
+        {
+          "task": 8,
+          "inc_acc": 65.91,
+          "post_task_acc": 80.7,
+          "post_task_gate": 1.4,
+          "avg_seen_gate": 2.4
+        },
+        {
+          "task": 9,
+          "inc_acc": 64.7,
+          "post_task_acc": 76.2,
+          "post_task_gate": 1.2,
+          "avg_seen_gate": 2.45
+        }
+      ]
+    }
+  },
+  "track_a_summary": {
+    "joint_oracle": {
+      "final_acc_mean": 75.44,
+      "final_acc_std": 1.62,
+      "avg_inc_mean": 75.44,
+      "forgetting_mean": 0.0,
+      "cortex_flops_pct": 100.0
+    },
+    "sequential_core": {
+      "final_acc_mean": 10.06,
+      "final_acc_std": 1.14,
+      "avg_inc_mean": 28.07,
+      "forgetting_mean": 92.8,
+      "cortex_flops_pct": 100.0
+    },
+    "ewc_core": {
+      "final_acc_mean": 11.89,
+      "final_acc_std": 1.7,
+      "avg_inc_mean": 28.45,
+      "forgetting_mean": 91.1,
+      "cortex_flops_pct": 100.0
+    },
+    "mod_gate_25": {
+      "final_acc_mean": 64.68,
+      "final_acc_std": 0.56,
+      "avg_inc_mean": 75.71,
+      "forgetting_mean": 30.04,
+      "cortex_flops_pct": 25.0,
+      "pre_novel_acc": 0.0,
+      "pre_novel_gate": 25.0
+    },
+    "titans_mac": {
+      "final_acc_mean": 48.93,
+      "final_acc_std": 0.52,
+      "avg_inc_mean": 63.21,
+      "forgetting_mean": 43.27,
+      "cortex_flops_pct": 100.0,
+      "pre_novel_acc": 0.0,
+      "pre_novel_gate": 100.0
+    },
+    "dualnet": {
+      "final_acc_mean": 59.36,
+      "final_acc_std": 1.52,
+      "avg_inc_mean": 72.62,
+      "forgetting_mean": 36.74,
+      "cortex_flops_pct": 100.0
+    },
+    "fsc_net": {
+      "final_acc_mean": 56.9,
+      "final_acc_std": 0.48,
+      "avg_inc_mean": 69.99,
+      "forgetting_mean": 29.21,
+      "cortex_flops_pct": 100.0
+    },
+    "ncpn_v21_ours": {
+      "final_acc_mean": 67.19,
+      "final_acc_std": 0.47,
+      "avg_inc_mean": 76.45,
+      "forgetting_mean": 20.82,
+      "cortex_flops_pct": 3.5,
+      "pre_novel_acc": 67.58,
+      "pre_novel_gate": 84.17,
+      "post_novel_gate": 4.52,
+      "post_novel_acc": 85.49,
+      "prior_pre_gate": 11.6,
+      "novel_gate_auroc": 94.14,
+      "peri_only_final_acc": 67.22,
+      "core_only_final_acc": 65.42
+    },
+    "ncpn_abl_noreplay": {
+      "final_acc_mean": 34.07,
+      "final_acc_std": 1.36,
+      "avg_inc_mean": 49.83,
+      "forgetting_mean": 62.67,
+      "cortex_flops_pct": 4.69,
+      "pre_novel_acc": 68.31,
+      "pre_novel_gate": 85.31,
+      "post_novel_gate": 4.37,
+      "post_novel_acc": 90.54,
+      "prior_pre_gate": 12.69,
+      "novel_gate_auroc": 93.89,
+      "peri_only_final_acc": 33.02,
+      "core_only_final_acc": 65.42
+    },
+    "ncpn_abl_nosngp": {
+      "final_acc_mean": 66.86,
+      "final_acc_std": 0.05,
+      "avg_inc_mean": 76.4,
+      "forgetting_mean": 20.55,
+      "cortex_flops_pct": 13.97,
+      "pre_novel_acc": 53.07,
+      "pre_novel_gate": 68.26,
+      "post_novel_gate": 6.23,
+      "post_novel_acc": 84.84,
+      "prior_pre_gate": 16.99,
+      "novel_gate_auroc": 85.73,
+      "peri_only_final_acc": 67.11,
+      "core_only_final_acc": 65.48
+    },
+    "ncpn_abl_nocenter": {
+      "final_acc_mean": 64.44,
+      "final_acc_std": 0.41,
+      "avg_inc_mean": 74.99,
+      "forgetting_mean": 22.68,
+      "cortex_flops_pct": 2.41,
+      "pre_novel_acc": 22.76,
+      "pre_novel_gate": 96.83,
+      "post_novel_gate": 1.96,
+      "post_novel_acc": 84.14,
+      "prior_pre_gate": 32.71,
+      "novel_gate_auroc": 92.67,
+      "peri_only_final_acc": 64.41,
+      "core_only_final_acc": 59.39
+    }
+  },
+  "pareto_latency": {
+    "ncpn_pareto": [
+      {
+        "tau": 1.1,
+        "cortex_pct": 0.0,
+        "acc": 66.58
+      },
+      {
+        "tau": 0.72,
+        "cortex_pct": 0.0,
+        "acc": 66.58
+      },
+      {
+        "tau": 0.62,
+        "cortex_pct": 0.02,
+        "acc": 66.58
+      },
+      {
+        "tau": 0.55,
+        "cortex_pct": 0.08,
+        "acc": 66.57
+      },
+      {
+        "tau": 0.48,
+        "cortex_pct": 0.41,
+        "acc": 66.62
+      },
+      {
+        "tau": 0.42,
+        "cortex_pct": 1.09,
+        "acc": 66.54
+      },
+      {
+        "tau": 0.35,
+        "cortex_pct": 2.58,
+        "acc": 66.6
+      },
+      {
+        "tau": 0.25,
+        "cortex_pct": 8.18,
+        "acc": 66.64
+      },
+      {
+        "tau": 0.0,
+        "cortex_pct": 100.0,
+        "acc": 66.55
+      }
+    ],
+    "mod_pareto": [
+      {
+        "cap": 0.0,
+        "cortex_pct": 0.0,
+        "acc": 63.92
+      },
+      {
+        "cap": 0.1,
+        "cortex_pct": 10.0,
+        "acc": 63.93
+      },
+      {
+        "cap": 0.25,
+        "cortex_pct": 25.0,
+        "acc": 63.97
+      },
+      {
+        "cap": 0.5,
+        "cortex_pct": 50.0,
+        "acc": 64.13
+      },
+      {
+        "cap": 0.75,
+        "cortex_pct": 75.0,
+        "acc": 64.29
+      },
+      {
+        "cap": 1.0,
+        "cortex_pct": 100.0,
+        "acc": 64.28
+      }
+    ],
+    "latency_b512_ms": {
+      "ncpn_v21_sparse": 6.765,
+      "ncpn_v21_active_pct": 5.27,
+      "ncpn_dense_cortex": 24.67,
+      "mod_gate_25pct": 4.829,
+      "titans_mac": 6.389,
+      "dualnet": 6.526,
+      "fsc_net": 10.385,
+      "speedup_vs_dense_cortex": 3.65,
+      "speedup_vs_fscnet": 1.54,
+      "speedup_vs_dualnet": 0.96,
+      "speedup_vs_titans": 0.94
+    },
+    "latency_zero_copy": {
+      "B512": {
+        "ncpn_sparse_ms": 6.282,
+        "active_pct": 5.27,
+        "ncpn_dense_ms": 24.342,
+        "mod_25_ms": 4.964,
+        "titans_ms": 5.998,
+        "dualnet_ms": 6.466,
+        "fscnet_ms": 10.416,
+        "speedup_vs_dense": 3.88,
+        "speedup_vs_fscnet": 1.66,
+        "speedup_vs_dualnet": 1.03,
+        "speedup_vs_titans": 0.95
+      },
+      "B2048": {
+        "ncpn_sparse_ms": 13.123,
+        "active_pct": 4.59,
+        "ncpn_dense_ms": 75.351,
+        "mod_25_ms": 7.903,
+        "titans_ms": 15.602,
+        "dualnet_ms": 15.922,
+        "fscnet_ms": 27.822,
+        "speedup_vs_dense": 5.74,
+        "speedup_vs_fscnet": 2.12,
+        "speedup_vs_dualnet": 1.21,
+        "speedup_vs_titans": 1.19
+      }
+    }
+  },
+  "track_b_real_binding": {
+    "sum": {
+      "swap_id": 51.04,
+      "ood_unseen25": 50.33,
+      "asym_unseen25": 49.75
+    },
+    "concat": {
+      "swap_id": 48.37,
+      "ood_unseen25": 50.38,
+      "asym_unseen25": 99.92
+    },
+    "hrr": {
+      "swap_id": 98.21,
+      "ood_unseen25": 97.29,
+      "asym_unseen25": 49.58
+    },
+    "ghrr": {
+      "swap_id": 99.58,
+      "ood_unseen25": 99.25,
+      "asym_unseen25": 99.96
+    }
+  },
+  "complete_seeds": [
+    0,
+    1,
+    2
+  ],
+  "total_runtime_sec": 182.2
+}

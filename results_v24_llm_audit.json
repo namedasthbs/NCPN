@@ -1,0 +1,220 @@
+{
+  "finding9_fault_injection": {
+    "n_cases": 10,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "passed": true,
+    "details": [
+      {
+        "case": "valid_v1_manager",
+        "should_accept": true,
+        "accepted": true,
+        "reason": "ok"
+      },
+      {
+        "case": "valid_v1_boundary_200_auto",
+        "should_accept": true,
+        "accepted": true,
+        "reason": "ok"
+      },
+      {
+        "case": "valid_v2_175_manager",
+        "should_accept": true,
+        "accepted": true,
+        "reason": "ok"
+      },
+      {
+        "case": "reject_float_for_int",
+        "should_accept": false,
+        "accepted": false,
+        "reason": "type_mismatch:amount=float_expected_int"
+      },
+      {
+        "case": "reject_extra_top_key",
+        "should_accept": false,
+        "accepted": false,
+        "reason": "invalid_top_level_keys:['args', 'extra', 'tool']"
+      },
+      {
+        "case": "reject_trailing_second_call",
+        "should_accept": false,
+        "accepted": false,
+        "reason": "not_single_valid_json"
+      },
+      {
+        "case": "reject_wrong_rule_v1",
+        "should_accept": false,
+        "accepted": false,
+        "reason": "rule_violation:approval=auto_expected_manager_for_amt_250_v1"
+      },
+      {
+        "case": "reject_stale_v1_under_v2",
+        "should_accept": false,
+        "accepted": false,
+        "reason": "rule_violation:approval=auto_expected_manager_for_amt_175_v2"
+      },
+      {
+        "case": "reject_bool_for_int",
+        "should_accept": false,
+        "accepted": false,
+        "reason": "type_mismatch:sev=bool_expected_int"
+      },
+      {
+        "case": "reject_bad_enum",
+        "should_accept": false,
+        "accepted": false,
+        "reason": "enum_mismatch:carrier=USPS"
+      }
+    ]
+  },
+  "finding9_teacher_cache_strict_audit": {
+    "train_verified_pct": 93.75,
+    "train_quarantined_count": 27,
+    "train_strict_em_pct": 93.75,
+    "test_verified_pct": 93.75,
+    "test_strict_em_pct": 93.75,
+    "per_wave": {
+      "train": {
+        "W0": {
+          "executor_verified_pct": 100.0,
+          "strict_em_pct": 100.0,
+          "quarantined_count": 0
+        },
+        "W1": {
+          "executor_verified_pct": 97.22,
+          "strict_em_pct": 97.22,
+          "quarantined_count": 2
+        },
+        "W2": {
+          "executor_verified_pct": 95.83,
+          "strict_em_pct": 95.83,
+          "quarantined_count": 3
+        },
+        "W3": {
+          "executor_verified_pct": 91.67,
+          "strict_em_pct": 91.67,
+          "quarantined_count": 6
+        },
+        "W4": {
+          "executor_verified_pct": 93.06,
+          "strict_em_pct": 93.06,
+          "quarantined_count": 5
+        },
+        "W5": {
+          "executor_verified_pct": 84.72,
+          "strict_em_pct": 84.72,
+          "quarantined_count": 11
+        }
+      },
+      "test": {
+        "W0": {
+          "executor_verified_pct": 95.83,
+          "strict_em_pct": 95.83
+        },
+        "W1": {
+          "executor_verified_pct": 95.83,
+          "strict_em_pct": 95.83
+        },
+        "W2": {
+          "executor_verified_pct": 95.83,
+          "strict_em_pct": 95.83
+        },
+        "W3": {
+          "executor_verified_pct": 95.83,
+          "strict_em_pct": 95.83
+        },
+        "W4": {
+          "executor_verified_pct": 100.0,
+          "strict_em_pct": 100.0
+        },
+        "W5": {
+          "executor_verified_pct": 79.17,
+          "strict_em_pct": 79.17
+        }
+      }
+    }
+  },
+  "finding5_time_correct_retrieval_audit": {
+    "total_day0_queries_changed": 89,
+    "total_day0_queries": 144,
+    "per_wave": [
+      {
+        "wave_id": 0,
+        "domain": "ecom",
+        "n_queries": 24,
+        "n_docs_changed_at_day0_vs_t5": 24,
+        "day0_true_rag_recall_pct": 100.0,
+        "t5_cached_rag_recall_pct": 95.83
+      },
+      {
+        "wave_id": 1,
+        "domain": "devops",
+        "n_queries": 24,
+        "n_docs_changed_at_day0_vs_t5": 24,
+        "day0_true_rag_recall_pct": 100.0,
+        "t5_cached_rag_recall_pct": 100.0
+      },
+      {
+        "wave_id": 2,
+        "domain": "fintech",
+        "n_queries": 24,
+        "n_docs_changed_at_day0_vs_t5": 16,
+        "day0_true_rag_recall_pct": 100.0,
+        "t5_cached_rag_recall_pct": 100.0
+      },
+      {
+        "wave_id": 3,
+        "domain": "hr_ops",
+        "n_queries": 24,
+        "n_docs_changed_at_day0_vs_t5": 15,
+        "day0_true_rag_recall_pct": 100.0,
+        "t5_cached_rag_recall_pct": 100.0
+      },
+      {
+        "wave_id": 4,
+        "domain": "health",
+        "n_queries": 24,
+        "n_docs_changed_at_day0_vs_t5": 10,
+        "day0_true_rag_recall_pct": 100.0,
+        "t5_cached_rag_recall_pct": 100.0
+      },
+      {
+        "wave_id": 5,
+        "domain": "logistics",
+        "n_queries": 24,
+        "n_docs_changed_at_day0_vs_t5": 0,
+        "day0_true_rag_recall_pct": 100.0,
+        "t5_cached_rag_recall_pct": 100.0
+      }
+    ]
+  },
+  "finding6_8_slda_plus_regex_rules": {
+    "orig_144_tool_acc_pct": 100.0,
+    "orig_144_strict_em_pct": 100.0,
+    "cpu_slot_fill_ms_per_q": 0.015,
+    "hard_stress_suite": {
+      "paraphrase_boundary_v1": {
+        "n": 12,
+        "tool_acc_pct": 91.67,
+        "strict_em_pct": 16.67,
+        "stale_rule_errors": 0
+      },
+      "policy_v2_shift": {
+        "n": 8,
+        "tool_acc_pct": 100.0,
+        "strict_em_pct": 25.0,
+        "stale_rule_errors": 6
+      },
+      "no_call_queries": {
+        "n": 4,
+        "tool_acc_pct": 0.0,
+        "strict_em_pct": 0.0,
+        "stale_rule_errors": 0
+      }
+    }
+  },
+  "finding6_small_05b_plus_rag": {
+    "orig_144_tool_acc_pct": 90.28,
+    "orig_144_strict_em_pct": 57.64
+  }
+}

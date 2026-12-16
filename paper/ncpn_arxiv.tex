@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{Learning While Sleeping:}\\
+\large Verified Continual Compilation for Efficient and Adaptive Tool-Using Language Models}
+
+\author{
+Harsha Tagore\\
+\texttt{Independent AI Systems Research}\\
+\texttt{htagore@users.noreply.github.com}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Production tool-using language models face a recurring operational question: \emph{can a system continuously compile verified experience into a smaller, faster student while preserving prior skills, invalidating obsolete policy behavior, and improving deployment economics?}
+Large retrieval-augmented teachers (\texttt{7B+RAG}) adapt on Day~0 from documentation but incur multi-second latency and re-derive routine skills on every call; fine-tuned students (\texttt{0.5B} LoRA) are fast once trained but fail on novel Day-0 tools ($0\%$), forget without replay ($93.3\%$ forgetting), and can silently emit stale policy violations when business rules change under a stable tool name.
+
+We study this question with \textbf{NCPN} (\emph{Neural Complementary Plasticity Network}, v2.5): a \emph{verified continual compilation} loop that pairs a sub-second LoRA student (\texttt{Qwen2.5-0.5B}) with a documentation-grounded teacher (\texttt{Qwen2.5-7B-Instruct+RAG}), a bounded ($<96\,\text{KB}$) drift-free skill memory gate, and a deterministic schema/type/mock-executor verifier.
+The contribution is not any single component (LoRA, replay, routing, or verification), but their \emph{closed interaction}: the system learns when to trust compiled knowledge and when to revoke that trust.
+
+On a 6-wave (18-tool) continual enterprise suite across three random wave orders, with time-correct Day-0 retrieval and compute-matched ($780$-step) controls, the student-led cascade reaches \textbf{$98.61 \pm 0.69\%$} final strict exact match versus \textbf{$93.75\%$} for Always-On \texttt{7B+RAG} on the same deployment (held-out $n{=}144$/order; $\approx$2 vs.\ 9 errors), with \textbf{$1.67 \pm 0.84\%$} forgetting, \textbf{$93.06 \pm 1.20\%$} Day-0 accuracy, and only \textbf{$3.47 \pm 2.51\%$} steady-state escalation.
+Live sequential $B{=}1$ Apple Silicon serving yields a \textbf{$7.07\times$} mean (\textbf{$9.34\times$} median) latency reduction and a \textbf{$13$}-request/wave compile payback when reusing Day-0 teacher traces.
+After a mid-stream policy shift (\texttt{issue\_refund} $\$200{\to}\$150$, same tool name), dual-store invalidation plus a $28\,\text{s}$ sleep pass re-amortizes to \textbf{$97.22 \pm 4.81\%$} (vs.\ $83.33\%$ teacher) with \textbf{$4.74 \pm 1.23\times$} speedup and no regression on $17$ untouched tools.
+We also report transfer on Sierra $\tau$-bench (retail) and honest negative boundaries (regex scripts; vision cascades), and we explicitly distinguish deterministic verifier supervision from semantic gold labels.
+\end{abstract}
+
+\section{Introduction}
+\paragraph{Research question.}
+Most continual-learning work asks how to teach a model new things without forgetting old things.
+We study a more operationally grounded question for tool-using agents:
+
+\begin{quote}
+\emph{How do we maintain a small, fast model whose knowledge is continuously verified, whose obsolete behavior can be invalidated when policies change without API renames, and whose deployment economics improve with experience?}
+\end{quote}
+
+\paragraph{The deployment dichotomy.}
+New APIs arrive in waves; user phrasing drifts; compliance rules mutate under stable schemas (e.g., lowering auto-approval on \texttt{issue\_refund} from $\$200$ to $\$150$).
+Practitioners currently choose between:
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{Always-On Large RAG Agents (\texttt{7B+RAG}):} Strong Day-0 adaptation from versioned docs, but $>3\,\text{s}$ per request at $B{=}1$ on workstation/edge hardware, with repeated re-derivation of stable skills.
+    \item \textbf{Static Fine-Tuned Small Models or Rule Pipelines:} Sub-second once trained, yet $0\%$ on Day-0 novel tools, catastrophic forgetting under sequential updates, and silent stale-policy violations when weights or regexes lag documentation.
+\end{enumerate}
+
+\paragraph{Approach.}
+Drawing on Complementary Learning Systems (CLS)~\cite{mcclelland1995why,kumaran2016learning}, \textbf{NCPN v2.5} implements a verified teach--compile--serve loop rather than permanent routing between static models~\cite{chen2023frugalgpt,ong2024routellm}.
+During \emph{waking}, a dual memory gate ($\mathcal{M}_{\mathrm{LTM}},\mathcal{M}_{\mathrm{epi}}$) plus schema/mock-executor/entropy checks routes familiar verified traffic to a fast \texttt{0.5B} LoRA path and escalates novel, OOD, or policy-invalidated requests to \texttt{7B+RAG}.
+During \emph{offline sleep}, invalid teacher traces are quarantined by a deterministic verifier (no query gold labels), surviving traces are distilled into LoRA with a globally byte-capped ($24\,\text{KB}$) replay reservoir, and $O(D)$ teacher-labeled prototypes are consolidated into $\mathcal{M}_{\mathrm{LTM}}$.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{Verified continual compilation as a systems thesis:} We frame and evaluate the closed loop of teacher fallback $\to$ deterministic quarantine $\to$ bounded sleep compilation $\to$ trust/revoke gating, rather than PEFT or cascading alone.
+    \item \textbf{Better-than-this-teacher via data quality (not stronger student reasoning):} Quarantining $27/432$ invalid teacher traces (schema/type/rule failures) yields a student-led cascade at $98.61\pm0.69\%$ vs.\ $93.75\%$ Always-On \texttt{7B+RAG} across 3 wave orders on the same docs, policy version, and grader---a systems claim about curated compilation, not a claim that \texttt{0.5B} has superior reasoning.
+    \item \textbf{Policy evolution under stable schemas:} Dual-store invalidation across routing memory and replay enables Day-0 safety and $28\,\text{s}$ re-amortization on a $\$200{\to}\$150$ shift with zero regression on untouched tools (3-order means), addressing stale behavior when interfaces do not change.
+    \item \textbf{Compute-matched causal attribution + live economics:} Matched $780$-step ablations isolate replay, post-verifier gating, and pre-gen episodic memory; live $B{=}1$ serving reports $7.07\times$ mean speedup and $13$-request payback.
+    \item \textbf{Honest boundaries and claim hygiene:} Regex/vision negatives; $\tau$-bench retail transfer (architecture executes; absolute messy-dialog scores remain low and teacher-matched); explicit limits on $n$, policy-pattern diversity, and verifier supervision scope.
+\end{itemize}
+
+\section{Method: Verified Continual Compilation (NCPN v2.5)}
+
+Let waves $w_0,\ldots,w_{T-1}$ arrive in deployment order $\pi$, each with documentation $\mathcal{D}_w$ for parameterized APIs and versioned rules.
+At time $t$, only $\{\mathcal{D}_{\pi(0)},\ldots,\mathcal{D}_{\pi(t)}\}$ exists.
+
+\subsection{Dual-Path Execution and Drift-Free Bounded Skill Memory}
+Query $q$ is embedded as frozen $\mathbf{z}(q)\in\mathbb{R}^{D}$ ($D{=}896$) from \texttt{Qwen2.5-0.5B} with LoRA bypassed.
+
+\paragraph{Drift-free $O(D)$ prototypes.}
+Storing normalized centered centroids fails under online centering: updating $\boldsymbol{\mu}_{\text{center}}$ shifts older prototypes into a stale frame.
+NCPN stores $D{+}1$ floats per consolidated tool $c$: raw mean $\bar{\mathbf{x}}_c$ and isotropic variance $v_c$, plus $(\text{policy\_ver}_c,\text{wave\_id}_c)$.
+On Welford updates of the documentation mean,
+\begin{equation}
+    \tilde{\boldsymbol{\mu}}_c = \frac{\bar{\mathbf{x}}_c - \boldsymbol{\mu}_{\text{center}}}{\|\bar{\mathbf{x}}_c - \boldsymbol{\mu}_{\text{center}}\|_2}, \qquad
+    \hat{r}_c = \operatorname{clip}\!\left(1 - \frac{v_c}{2\|\bar{\mathbf{x}}_c - \boldsymbol{\mu}_{\text{center}}\|_2^2},\, 0.35,\, 0.95\right),
+    \label{eq:recenter}
+\end{equation}
+with $\hat{\sigma}_c=\max(0.06,\,0.45(1-\hat{r}_c))$.
+Clusters use \emph{teacher-predicted} tool names on verified traces (no gold tool labels for memory construction).
+Total state stays $<96\,\text{KB}$ ($\sim$68--72\,KB $\mathcal{M}_{\mathrm{LTM}}$ + $\sim$23--24\,KB replay).
+
+\paragraph{Pre-generation CLS / OOD gate.}
+New or policy-invalidated docs populate $\mathcal{M}_{\mathrm{epi}}$.
+With $\tilde{\mathbf{z}}=\operatorname{norm}(\mathbf{z}(q)-\boldsymbol{\mu}_{\text{center}})$, similarities $s_{\mathrm{LTM}}$, $s_{\mathrm{epi}}$, and radial $z_{\min}$, NCPN early-exits to the teacher (skipping \texttt{0.5B} decode) when
+\begin{equation}
+    p_{\mathrm{epi}} = \sigma\!\big(18(s_{\mathrm{epi}} - s_{\mathrm{LTM}} + 0.02)\big) \ge 0.5 \quad \text{or} \quad
+    p_{\mathrm{ood}} = \sigma\!\big(1.5(z_{\min} - 2.8)\big) \ge 0.5.
+    \label{eq:pregate}
+\end{equation}
+
+\subsection{Deterministic Verifier (Not Semantic Gold) and Post-Generation Gate}
+If the pre-gen gate permits, the LoRA student decodes $\hat{y}_{\text{fast}}$ and mean token entropy $H$.
+Verifier $\mathcal{V}(y;\nu)$ checks, \emph{without query gold labels}:
+\begin{enumerate}[leftmargin=*,nosep]
+    \item single JSON with exact keys \texttt{\{"tool","args\}};
+    \item strict Python types/enums;
+    \item deterministic mock-executor invariants under active policy $\nu$.
+\end{enumerate}
+\textbf{Claim hygiene:} this is deterministic schema/type/rule supervision---not semantic correctness supervision.
+Rule-consistent slot errors (wrong but schema-valid IDs/reasons) can pass $\mathcal{V}$; we report a 10-case adversarial fault-injection suite with $0$ false accepts / $0$ false rejects for the intended failure modes, and on our synthetic teacher cache quarantine agrees with gold EM ($P{=}R{=}1$ on $432$ train traces), which should not be over-read as general semantic soundness.
+
+If $\mathcal{V}(\hat{y}_{\text{fast}};\nu)$ fails or $H>\tau_{\text{ent}}$ (calibrated on Step-0 train only), fall back to \texttt{7B+RAG}.
+
+\subsection{Verified Sleep Compilation and Dual-Store Policy Invalidation}
+Offline, waking teacher traces are filtered by $\mathcal{V}$; failures are quarantined.
+Survivors mix $50/50$ with global replay $\mathcal{R}$ ($B_{\max}{=}24\,\text{KB}$ UTF-8) for $130$ AdamW LoRA steps/wave ($\mathrm{lr}{=}4{\times}10^{-4}$).
+
+When tool $c$ revises $\nu_1\to\nu_2$ without renaming, NCPN invalidates \emph{both} stores in $O(1)$: demote $c$ from $\mathcal{M}_{\mathrm{LTM}}$ into $\mathcal{M}_{\mathrm{epi}}$ (force Day-0 escalation), and purge replay traces whose parsed \texttt{"tool"} equals $c$, then sleep-recompile on verified $\nu_2$ traces.
+
+\begin{algorithm}[t]
+\caption{NCPN v2.5: Waking Serve, Verified Sleep, Policy Recovery}
+\label{alg:ncpn}
+\begin{algorithmic}[1]
+\Require Fast LoRA $f_\theta$, Slow $g$ (\texttt{7B+RAG}), Verifier $\mathcal{V}(\cdot;\nu)$, Memories $(\mathcal{M}_{\mathrm{LTM}},\mathcal{M}_{\mathrm{epi}})$, Replay $\mathcal{R}$ ($\le 24\,\text{KB}$)
+\State \textbf{New wave $w$:} load $\mathcal{D}_w$ examples into $\mathcal{M}_{\mathrm{epi}}$; update Welford $\boldsymbol{\mu}_{\text{center}}$.
+\State \textbf{Policy $\nu_1\to\nu_2$ on tool $c$:} remove $c$ from $\mathcal{M}_{\mathrm{LTM}}$; add $\nu_2$ docs to $\mathcal{M}_{\mathrm{epi}}$; purge tool-$c$ traces from $\mathcal{R}$.
+\State \textbf{Waking $q$:} embed $\mathbf{z}(q)$; if Eq.~\eqref{eq:pregate} fires \textbf{then return} $g(q\mid\mathrm{Top}\text{-}k(\mathcal{D}_{\le t}))$.
+\State Decode $(\hat{y}_{\text{fast}},H)\gets f_\theta(q)$; if $\mathcal{V}(\hat{y}_{\text{fast}};\nu)\land H\le\tau_{\text{ent}}$ \textbf{then return} $\hat{y}_{\text{fast}}$ else \textbf{return} $g(\cdot)$.
+\State \textbf{Sleep:} $\mathcal{T}_{\text{clean}}\gets\{(q_i,\hat{y}_i^{\text{slow}}):\mathcal{V}(\hat{y}_i^{\text{slow}};\nu)\}$; LoRA-update on $50/50$ $(\mathcal{T}_{\text{clean}},\mathcal{R})$; consolidate prototypes; clear $\mathcal{M}_{\mathrm{epi}}$; refresh $\mathcal{R}$.
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Setup}
+
+\paragraph{Enterprise continual suite.}
+Six domains / 18 tools; $72$ train / $24$ test per wave ($432$/$144$ total); train/test queries and unique entity IDs disjoint.
+Orders: canonical $[0..5]$ (seed 42) and three random permutations (seeds $101,202,303$).
+
+\paragraph{Evaluation hygiene.}
+(1)~\emph{Time-correct RAG:} Top-2 docs from $\{\mathcal{D}_{\pi(0)},\ldots,\mathcal{D}_{\pi(t)}\}$ only; $89/144$ Day-0 queries change retrieval vs.\ a leaky $t{=}5$ cache.
+(2)~\emph{Fault-injected verifier:} $10/10$ adversarial cases.
+(3)~\emph{Compute-matched LoRA:} identical $780$ steps, replay cap, verified teacher traces, and grader for all continual controls.
+(4)~Always-On teacher uses the \emph{same} docs, policy version $\nu$, and strict EM grader as the cascade.
+
+\paragraph{Stress / Wave-6 / vision / transfer.}
+Hard stress: $12$ paraphrase+boundary, $4$ no-call, $8$ policy-v2 probes; Wave-6 held-out eval $n{=}24$ plus $36$ waking v2 traces.
+Vision boundary: 3-seed CLIP \texttt{Split-CIFAR-100}.
+Public transfer: Sierra $\tau$-bench retail closed loop (DB-hash metric; messy official dialogs $n{=}28$).
+
+\paragraph{Latency.}
+Sequential $B{=}1$ end-to-end on Apple Silicon MPS with warmup in the eval harness; payback reported in \emph{requests} (not cloud \$). Token-level cost accounting is left to future work.
+
+\section{Results}
+
+\subsection{Compute-Matched Attribution and Multi-Order Robustness}
+Table~\ref{tab:multiorder} summarizes canonical and 3-order results.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Compute-matched continual tool-calling.} Top: canonical order. Bottom: 3 random wave orders (mean$\pm$std). Held-out $n{=}144$/order. NCPN matches or exceeds Always-On \texttt{7B+RAG} on all reported orders while escalating $\sim3.5\%$ of steady-state requests.}
+\label{tab:multiorder}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{System} & \textbf{Final EM} & \textbf{AvgInc} & \textbf{Forget} & \textbf{Day-0} & \textbf{Esc} & \textbf{State} \\
+\midrule
+\multicolumn{7}{l}{\emph{Canonical $[0..5]$ (seed 42)}} \\
+\texttt{SLDA+Regex} (v1) & 100.00\% & --- & 0.00\% & --- & 0.00\% & --- \\
+\texttt{0.5B+Top-2 RAG} (0 train) & 57.64\% & --- & 0.00\% & --- & 0.00\% & --- \\
+Always-On \texttt{7B+RAG} & 93.75\% & --- & 0.00\% & 93.05\% & 100.00\% & --- \\
+1. Sequential LoRA (0 replay) & 16.67\% & 36.62\% & 93.33\% & 0.00\% & 0.00\% & 0\,KB \\
+2. Replay-Only LoRA & 93.05\% & 90.28\% & 7.50\% & 0.00\% & 0.00\% & 23.7\,KB \\
+3. Replay + Post-Verifier/Ent & 95.83\% & 99.31\% & 5.00\% & 93.05\% & 3.47\% & 23.7\,KB \\
+\textbf{4. NCPN v2.4 (full)} & \textbf{95.83\%} & \textbf{99.31\%} & \textbf{5.00\%} & \textbf{93.05\%} & \textbf{3.47\%} & \textbf{95.5\,KB} \\
+\midrule
+\multicolumn{7}{l}{\emph{3 random orders (seeds 101/202/303; mean$\pm$std)}} \\
+Always-On \texttt{7B+RAG} & 93.75\% & --- & 0.00\% & 93.52$\pm$1.75\% & 100.00\% & --- \\
+Replay-Only LoRA & 96.06$\pm$2.23\% & 94.27$\pm$5.73\% & 2.78$\pm$2.10\% & 0.00$\pm$0.00\% & 0.00\% & 22.8\,KB \\
+Replay + Post-Verifier/Ent & 98.61$\pm$0.69\% & 98.67$\pm$0.26\% & 1.67$\pm$0.84\% & 92.36$\pm$1.20\% & 3.47$\pm$2.51\% & 22.8\,KB \\
+\textbf{NCPN v2.5 (full)} & \textbf{98.61$\pm$0.69\%} & \textbf{98.67$\pm$0.26\%} & \textbf{1.67$\pm$0.84\%} & \textbf{93.06$\pm$1.20\%} & \textbf{3.47$\pm$2.51\%} & \textbf{91.1\,KB} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Takeaways (with claim hygiene).}
+(1)~\textbf{Quarantine improves the compiled system relative to this Always-On teacher deployment:} $27/432$ traces removed; 3-order final EM $98.61\pm0.69\%$ vs.\ $93.75\%$ ($\approx$2 vs.\ 9 errors on $n{=}144$).
+Single-pool Wilson $95\%$ intervals overlap; we therefore treat the gap as a \emph{consistent multi-order systems effect}, not a claim of classical significance from one test pool.
+(2)~\textbf{Causal ladder:} replay cuts forgetting $93.3\%\to2.78\%$; post-verifier restores Day-0 ($0\%\to92.36\%$) and $+2.55\,\text{pp}$ final EM; pre-gen memory enables early-exit novelty handling and policy demotion (e.g., seed~202 Day-0 lift $75\%\to87.5\%$ on one wave).
+
+\subsection{Policy Shift: Dual-Store Invalidation and Sleep Recompilation}
+Table~\ref{tab:stress} contrasts hard stress with Wave-6 recompilation ($\$200{\to}\$150$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{(a)~Hard stress (canonical). (b)~Wave-6 policy recompilation (3-order mean$\pm$std).}}
+\label{tab:stress}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{c}{\textbf{(a) Hard stress}} \\
+\textbf{System} & \textbf{Paraphrase+Bnd (12)} & \textbf{Policy v2 (8)} & \textbf{No-Call (4)} \\
+\midrule
+\texttt{SLDA+Regex} & 16.67\% & 25.00\% (6 stale) & 0.00\% \\
+Replay-Only LoRA & 0.00\% & 25.00\% (6 stale) & 0.00\% \\
+Always-On \texttt{7B+RAG} & 66.67\% & 100.00\% (0 stale) & 100.00\% \\
+\textbf{NCPN} & \textbf{66.67\%} & \textbf{100.00\% (0 stale)} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+
+{\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{c}{\textbf{(b) Wave-6 (\texttt{issue\_refund} $\$200{\to}\$150$)}} \\
+\textbf{Slice} & \textbf{Day-0 Fast} & \textbf{Day-0 NCPN} & \textbf{Post Fast} & \textbf{Post NCPN} \\
+\midrule
+Eval (24) & 47.22$\pm$4.81\% & 83.33$\pm$0.00\% & \textbf{88.89$\pm$6.36\%} & \textbf{97.22$\pm$4.81\%} \\
+\quad $\$151$--$\$200$ (12) & 13.89$\pm$17.35\% & 66.67$\pm$0.00\% & \textbf{94.44$\pm$9.62\%} & \textbf{94.44$\pm$9.62\%} \\
+Stress (8) & 37.50$\pm$0.00\% & 100.00$\pm$0.00\% & \textbf{100.00$\pm$0.00\%} & \textbf{100.00$\pm$0.00\%} \\
+Escalation (24) & --- & 100.00$\pm$0.00\% & --- & \textbf{11.11$\pm$6.36\%} \\
+Live $B{=}1$ ms (24) & --- & 3123.8$\pm$0.6 & --- & \textbf{685.6$\pm$154.8 ($4.74\times$)} \\
+\midrule
+Untouched 17 (136) & 96.81$\pm$2.25\% & 98.53$\pm$0.74\% & \textbf{97.30$\pm$1.85\%} & \textbf{99.26$\pm$0.00\%} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+After demoting \texttt{issue\_refund}, purging $7$ stale v1 replay traces, quarantining $7/36$ invalid v2 teacher traces, and $100$ LoRA steps ($28.2\,\text{s}$), full NCPN reaches $97.22\pm4.81\%$ vs.\ teacher $83.33\%$, with untouched-tool accuracy $98.53\%\to99.26\%$.
+This demonstrates \emph{trust revocation + recompilation}, not merely reduced forgetting.
+We treat the pattern as a strong case study (threshold decrease); broader policy morphologies remain future work (\S\ref{sec:limits}).
+
+\subsection{Live $B{=}1$ Serving and Payback}
+On $144$ sequential MPS requests: mean $438.8\,\text{ms}$ ($7.07\times$ vs.\ $3104.2\,\text{ms}$ \texttt{7B+RAG+Verify}), median $332.4\,\text{ms}$ ($9.34\times$), $95.83\%$ live EM ($139$ fast-verified / $5$ post-reject).
+Payback: \textbf{$13$} requests/wave reusing Day-0 traces, or \textbf{$97$} if collecting $72$ traces offline.
+
+\subsection{Public Transfer: Sierra $\tau$-bench (Retail)}
+We run the same closed loop on a $\tau$-bench~\cite{yao2024tau} retail-derived continual split (DB-hash success; messy official dialogs).
+Without scenario-specific tuning, the cascade executes end-to-end: Day-0 via teacher, verified sleep, dual-store policy invalidation on a cancel-threshold shift, and live early-exit serving ($103$ requests: mean $3.35\times$ / p50 $7.05\times$ vs.\ measured $7$B E2E).
+Absolute scores are much harder than the enterprise suite (final DB-hash $70.83\%$ NCPN vs.\ $78.33\%$ Always-On $7$B on our split; messy human transfer $n{=}28$ at $14.29\%$ for both NCPN and $7$B).
+We report this as \emph{architecture transfer and stress}, not as a public-benchmark SOTA claim.
+
+\subsection{Vision Boundary}
+On CLIP \texttt{Split-CIFAR-100} (Table~\ref{tab:vision}), budgeted cascades can beat random routing / \texttt{RanPAC-4096} but lose to dense \texttt{RanPAC-10k} at interactive $B{=}1$; Gaussian ``dreaming'' adds only $+0.18\,\text{pp}$.
+Continual \emph{generative tool compilation}---not embedding classification routing---is the intended regime.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Vision boundary (CLIP Split-CIFAR-100, 3 seeds).}}
+\label{tab:vision}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Method} & \textbf{Final Acc (\%)} & \textbf{$B{=}1$ (ms)} & \textbf{$B{=}2048$ (ms)} \\
+\midrule
+Mergeable SLDA & 74.35$\pm$0.03 & 0.006 & 0.244 \\
+\texttt{RanPAC-4096} & 77.88$\pm$0.16 & 0.032 & 5.272 \\
+\texttt{RanPAC-10k} & \textbf{79.81$\pm$0.12} & 0.245 & 11.719 \\
+Random @25\% & 75.74$\pm$0.02 & --- & --- \\
+\textbf{Budget margin cascade @25\%} & \textbf{78.39$\pm$0.19} & 0.368 (\emph{slower}) & \textbf{5.876 ($2.0\times$)} \\
+Gaussian sleep distill & 74.53$\pm$0.10 & 0.030 & 1.484 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related Work}
+\paragraph{Tool-using agents and benchmarks.}
+Tool-augmented LMs and APIs have been studied extensively~\cite{patil2023gorilla,qin2023toolllm,li2023api}, with evaluation suites including ToolBench/ToolLLM~\cite{qin2023toolllm}, BFCL~\cite{patil2023gorilla}, AgentBench~\cite{liu2023agentbench}, and $\tau$-bench~\cite{yao2024tau}.
+Our focus is orthogonal: not a new agent policy or benchmark SOTA, but a \emph{continual compilation control plane} for nonstationary tools and policies.
+
+\paragraph{Cascading, routing, and speculative execution.}
+FrugalGPT~\cite{chen2023frugalgpt} and RouteLLM~\cite{ong2024routellm} reduce cost by routing among static models; speculative decoding~\cite{leviathan2023speculative} accelerates a fixed target.
+NCPN instead \emph{compiles} verified slow traces into a fast student so steady-state escalation amortizes downward ($\sim3.5\%$ in our suite).
+
+\paragraph{Distillation and self-improvement.}
+Classical distillation and self-distillation improve students from teacher logits/labels~\cite{hinton2015distilling}.
+We emphasize \emph{executable quarantine before distillation} and online trust/revoke under policy versioning---closer to systems continual adaptation than one-shot KD.
+
+\paragraph{Continual learning.}
+Experience replay~\cite{rolnick2019experience}, LoRA continual methods~\cite{wang2023olora}, and analytic classifiers (SLDA~\cite{hayes2020lifelong}, RanPAC~\cite{mcdonnell2023ranpac}) address forgetting.
+NCPN combines byte-capped replay with drift-free $O(D)$ gates and dual-store policy invalidation aimed at mutable business rules under stable schemas.
+
+\section{Limitations and Scope}
+\label{sec:limits}
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{Evaluation scale.} Primary held-out $n{=}144$/order ($\approx$2 errors at $98.6\%$). Multi-order consistency supports the systems story; larger independent pools and LoRA-init seeds on a fixed order remain needed for stronger statistical claims.
+    \item \textbf{Synthetic enterprise suite + thin public absolute scores.} $\tau$-bench shows the loop transfers, but messy-dialog absolute accuracy stays low and teacher-matched. BFCL/ToolBench-scale public results are future work.
+    \item \textbf{Verifier $\neq$ semantic gold.} Schema/type/rule checks are real supervision. Slot mis-extractions that satisfy rules can pass; input-literal grounding is future work.
+    \item \textbf{Policy-pattern diversity.} We stress threshold \emph{decrease} (enterprise) plus one $\tau$-bench cancel/escalate pattern. Increases, reversals, and multi-tool migrations remain future work.
+    \item \textbf{Single model family / teacher config.} Results use \texttt{Qwen2.5} $0.5$B$\leftrightarrow$7B with Top-2 RAG. Stronger teachers and a second family (e.g., Llama) remain future work.
+    \item \textbf{Latency accounting.} We report wall-clock $B{=}1$ E2E on MPS with request payback; full token and dollar accounting is incomplete.
+\end{enumerate}
+
+\section{Reproducibility}
+Code and scripts live under \texttt{ncpn/}; primary JSON results: \texttt{results\_v25\_llm\_multiorder.json}, \texttt{results\_v24\_llm\_rigor.json}, \texttt{results\_v24\_llm\_audit.json}, \texttt{results\_tau\_bench\_ncpn.json}; teacher caches under \texttt{data/}; evidence checklist \texttt{EVIDENCE\_GAPS.md}.
+Enterprise suite construction: \texttt{llm\_skill\_dataset.py}; verifier + fault injection: \texttt{llm\_skill\_verifier.py}; multi-order + Wave-6: \texttt{eval\_v25\_multiorder\_and\_wave6.py}.
+
+\section{Conclusion}
+We argued that the interesting object is not LoRA, replay, or cascading in isolation, but \emph{verified continual compilation}: a loop that teaches from a slow documentation-grounded model, quarantines invalid traces with deterministic checks, compiles into a fast student under a hard memory bound, and \emph{revokes trust} when policies change under stable tool names.
+Under that framing, a sub-second student-led cascade can exceed a particular Always-On \texttt{7B+RAG} deployment, recover from a mid-stream policy shift without regressing untouched skills, and amortize live latency---while remaining honest about evaluation scale, verifier scope, and public-benchmark absolute difficulty.
+
+\begin{thebibliography}{99}
+
+\bibitem{mcclelland1995why}
+J.~L. McClelland, B.~L. McNaughton, and R.~C. O'Reilly.
+\newblock Why there are complementary learning systems in the hippocampus and neocortex.
+\newblock \emph{Psychological Review}, 102(3):419--457, 1995.
+
+\bibitem{kumaran2016learning}
+D.~Kumaran, D.~Hassabis, and J.~L. McClelland.
+\newblock What learning systems do intelligent agents need? Complementary learning systems theory updated.
+\newblock \emph{Trends in Cognitive Sciences}, 20(7):512--534, 2016.
+
+\bibitem{chen2023frugalgpt}
+L.~Chen, M.~Zaharia, and J.~Zou.
+\newblock FrugalGPT: How to use large language models while reducing cost and improving performance.
+\newblock \emph{arXiv preprint arXiv:2305.05176}, 2023.
+
+\bibitem{ong2024routellm}
+I.~Ong, A.~Almahairi, V.~Wu, W.-L. Chiang, T.~Wu, J.~E. Gonzalez, M.~W. Kadous, and I.~Stoica.
+\newblock RouteLLM: Learning to route LLMs with preference data.
+\newblock \emph{arXiv preprint arXiv:2406.18665}, 2024.
+
+\bibitem{rolnick2019experience}
+D.~Rolnick, A.~Ahuja, J.~Schwarz, T.~Lillicrap, and G.~Wayne.
+\newblock Experience replay for continual learning.
+\newblock \emph{NeurIPS}, 2019.
+
+\bibitem{wang2023olora}
+X.~Wang, T.~Chen, Q.~Ge, H.~Xia, R.~Bao, R.~Zheng, Q.~Zhang, T.~Gui, and X.~Huang.
+\newblock Orthogonal subspace learning for language model continual learning.
+\newblock \emph{Findings of EMNLP}, 2023.
+
+\bibitem{hayes2020lifelong}
+T.~L. Hayes and C.~Kanan.
+\newblock Lifelong machine learning with deep streaming linear discriminant analysis.
+\newblock \emph{CVPR Workshops}, 2020.
+
+\bibitem{mcdonnell2023ranpac}
+M.~D. McDonnell, D.~Gong, A.~Parvaneh, E.~Abbasnejad, and A.~van~den~Hengel.
+\newblock RanPAC: Random projections and pre-trained models for continual learning.
+\newblock \emph{NeurIPS}, 2023.
+
+\bibitem{patil2023gorilla}
+S.~G. Patil, T.~Zhang, X.~Wang, and J.~E. Gonzalez.
+\newblock Gorilla: Large language model connected with massive APIs.
+\newblock \emph{arXiv preprint arXiv:2305.15334}, 2023.
+
+\bibitem{qin2023toolllm}
+Y.~Qin et~al.
+\newblock ToolLLM: Facilitating large language models to master 16000+ real-world APIs.
+\newblock \emph{arXiv preprint arXiv:2307.16789}, 2023.
+
+\bibitem{li2023api}
+M.~Li et~al.
+\newblock API-Bank: A comprehensive benchmark for tool-augmented LLMs.
+\newblock \emph{EMNLP}, 2023.
+
+\bibitem{liu2023agentbench}
+X.~Liu et~al.
+\newblock AgentBench: Evaluating LLMs as agents.
+\newblock \emph{arXiv preprint arXiv:2308.03688}, 2023.
+
+\bibitem{yao2024tau}
+S.~Yao et~al.
+\newblock $\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains.
+\newblock \emph{arXiv preprint arXiv:2406.12045}, 2024.
+
+\bibitem{leviathan2023speculative}
+Y.~Leviathan, M.~Kalman, and Y.~Matias.
+\newblock Fast inference from transformers via speculative decoding.
+\newblock \emph{ICML}, 2023.
+
+\bibitem{hinton2015distilling}
+G.~Hinton, O.~Vinyals, and J.~Dean.
+\newblock Distilling the knowledge in a neural network.
+\newblock \emph{arXiv preprint arXiv:1503.02531}, 2015.
+
+\end{thebibliography}
+
+\end{document}

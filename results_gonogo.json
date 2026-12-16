@@ -1,0 +1,105 @@
+{
+  "stage1_self_amortizing_continual": {
+    "summary": {
+      "monolithic_seq": {
+        "final_avg_acc": 19.83,
+        "forgetting": 99.66,
+        "cortex_usage": 100.0
+      },
+      "periphery_seq": {
+        "final_avg_acc": 19.96,
+        "forgetting": 99.92,
+        "cortex_usage": 0.0
+      },
+      "ncpn_v1_naive": {
+        "pre_novel_acc": 90.27,
+        "pre_novel_gate": 32.44,
+        "post_novel_acc": 99.42,
+        "post_novel_gate": 0.15,
+        "final_avg_acc": 41.65,
+        "forgetting": 72.21,
+        "post_gate_all": 23.5
+      },
+      "ncpn_v2_noreplay": {
+        "pre_novel_acc": 94.85,
+        "pre_novel_gate": 98.15,
+        "post_novel_acc": 96.4,
+        "post_novel_gate": 11.9,
+        "final_avg_acc": 38.27,
+        "forgetting": 72.66,
+        "post_gate_all": 22.75
+      },
+      "ncpn_v2_ours": {
+        "pre_novel_acc": 95.29,
+        "pre_novel_gate": 98.62,
+        "post_novel_acc": 94.42,
+        "post_novel_gate": 14.96,
+        "final_avg_acc": 94.27,
+        "forgetting": 0.96,
+        "post_gate_all": 12.5,
+        "prior_pre_gate": 12.67
+      }
+    },
+    "speed": {
+      "ms_dense": 12.375,
+      "ms_sparse": 5.428,
+      "speedup": 2.29,
+      "active_pct": 11.2
+    },
+    "verdict": "GO"
+  },
+  "stage2_role_filler_binding": {
+    "summary": {
+      "sum": {
+        "swap_id": 50.83,
+        "ood_comp": 49.89,
+        "asym_rel": 51.17
+      },
+      "concat": {
+        "swap_id": 55.22,
+        "ood_comp": 39.94,
+        "asym_rel": 99.94
+      },
+      "hrr": {
+        "swap_id": 98.94,
+        "ood_comp": 96.78,
+        "asym_rel": 49.89
+      },
+      "ghrr": {
+        "swap_id": 99.83,
+        "ood_comp": 99.06,
+        "asym_rel": 100.0
+      }
+    },
+    "verdict": "GO"
+  },
+  "stage3_2d_topography": {
+    "v1_som_stability": {
+      "init_radius": 1.085,
+      "final_radius": 14.836,
+      "inter_cluster_dist": 19.936
+    },
+    "summary": {
+      "moe_topk": {
+        "clean": 98.958,
+        "w_noise_010": 98.9,
+        "w_noise_020": 98.225,
+        "x_noise_08": 57.583,
+        "adj_sim": 0.007,
+        "far_sim": 0.008,
+        "ms": 6.831
+      },
+      "topo_patch": {
+        "clean": 98.563,
+        "w_noise_010": 98.283,
+        "w_noise_020": 96.296,
+        "x_noise_08": 56.75,
+        "adj_sim": 0.714,
+        "far_sim": -0.348,
+        "ms": 4.879
+      }
+    },
+    "verdict": "GO"
+  },
+  "total_runtime_sec": 120.87
+}

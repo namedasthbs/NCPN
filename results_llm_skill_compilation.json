@@ -1,0 +1,240 @@
+{
+  "hardware_latencies_ms": {
+    "fast_05b_gate_prefill_ms": 13.7,
+    "fast_05b_gen_ms": 329.8,
+    "slow_7b_rag_ms": 2923.8,
+    "fast_prompt_tokens": 25,
+    "slow_prompt_tokens": 764.2
+  },
+  "credibility_static_baselines": {
+    "slda_tool_name_acc": 100.0,
+    "slda_exact_json_acc": 0.0,
+    "ranpac4096_tool_name_acc": 100.0,
+    "ranpac4096_exact_json_acc": 0.0,
+    "vectordb_copy_tool_name_acc": 100.0,
+    "vectordb_copy_exact_json_acc": 0.0
+  },
+  "always_on_slow_7b_rag": {
+    "final_exact_acc": 93.75,
+    "avg_inc_exact_acc": 93.75,
+    "forgetting": 0.0,
+    "day0_pre_sleep_acc": 93.75,
+    "day0_slow_rate_pct": 100.0,
+    "post_sleep_slow_rate_pct": 100.0,
+    "effective_latency_ms": 2923.8,
+    "effective_prompt_tokens": 764.2,
+    "per_wave_final_acc": [
+      95.83,
+      95.83,
+      95.83,
+      95.83,
+      100.0,
+      79.17
+    ]
+  },
+  "always_on_fast_05b": {
+    "final_exact_acc": 0.0,
+    "avg_inc_exact_acc": 0.0,
+    "forgetting": 0.0,
+    "day0_pre_sleep_acc": 0.0,
+    "day0_slow_rate_pct": 0.0,
+    "post_sleep_slow_rate_pct": 0.0,
+    "effective_latency_ms": 329.8,
+    "effective_prompt_tokens": 25,
+    "per_wave_final_acc": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "static_routellm_router": {
+    "final_exact_acc": 93.75,
+    "avg_inc_exact_acc": 93.75,
+    "forgetting": 0.0,
+    "day0_pre_sleep_acc": 93.75,
+    "day0_slow_rate_pct": 100.0,
+    "post_sleep_slow_rate_pct": 100.0,
+    "effective_latency_ms": 3253.6,
+    "effective_prompt_tokens": 789.2,
+    "per_wave_final_acc": [
+      95.83,
+      95.83,
+      95.83,
+      95.83,
+      100.0,
+      79.17
+    ]
+  },
+  "sequential_lora_sft": {
+    "final_exact_acc": 13.89,
+    "avg_inc_exact_acc": 35.51,
+    "forgetting": 90.83,
+    "day0_pre_sleep_acc": 0.0,
+    "day0_slow_rate_pct": 0.0,
+    "post_sleep_slow_rate_pct": 0.0,
+    "effective_latency_ms": 329.8,
+    "effective_prompt_tokens": 25,
+    "avg_sleep_train_sec": 28.0,
+    "per_wave_final_acc": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      83.33
+    ],
+    "acc_matrix": [
+      [
+        83.33
+      ],
+      [
+        0.0,
+        79.17
+      ],
+      [
+        0.0,
+        0.0,
+        100.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        91.67
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        83.33
+      ]
+    ]
+  },
+  "ncpn_llm_skill_compiler": {
+    "final_exact_acc": 91.67,
+    "avg_inc_exact_acc": 85.23,
+    "forgetting": 3.33,
+    "fast_only_final_exact_acc": 90.97,
+    "fast_only_avg_inc_acc": 84.69,
+    "fast_only_forgetting": 4.17,
+    "day0_pre_sleep_acc": 93.33,
+    "day0_slow_rate_pct": 100.0,
+    "day0_prior_waves_slow_pct": 3.63,
+    "post_sleep_novel_slow_pct": 4.17,
+    "post_sleep_slow_rate_pct": 2.08,
+    "final_pre_gen_esc_pct": 2.08,
+    "final_post_gen_esc_pct": 0.0,
+    "effective_latency_ms": 397.5,
+    "speedup_vs_7b_rag": 7.35,
+    "effective_prompt_tokens": 40.4,
+    "token_reduction_vs_7b_rag": 18.92,
+    "avg_sleep_train_sec": 37.0,
+    "auto_tau_ent": 0.16,
+    "per_wave_final_acc": [
+      75.0,
+      91.67,
+      100.0,
+      91.67,
+      100.0,
+      91.67
+    ],
+    "per_wave_fast_only_acc": [
+      75.0,
+      91.67,
+      100.0,
+      87.5,
+      100.0,
+      91.67
+    ],
+    "per_wave_final_gate_pct": [
+      0.0,
+      8.33,
+      0.0,
+      4.17,
+      0.0,
+      0.0
+    ],
+    "acc_matrix": [
+      [
+        75.0
+      ],
+      [
+        75.0,
+        70.83
+      ],
+      [
+        87.5,
+        95.83,
+        95.83
+      ],
+      [
+        58.33,
+        91.67,
+        100.0,
+        91.67
+      ],
+      [
+        83.33,
+        91.67,
+        100.0,
+        91.67,
+        100.0
+      ],
+      [
+        75.0,
+        91.67,
+        100.0,
+        91.67,
+        100.0,
+        91.67
+      ]
+    ],
+    "fast_only_acc_matrix": [
+      [
+        75.0
+      ],
+      [
+        75.0,
+        66.67
+      ],
+      [
+        87.5,
+        100.0,
+        95.83
+      ],
+      [
+        58.33,
+        91.67,
+        100.0,
+        87.5
+      ],
+      [
+        83.33,
+        91.67,
+        100.0,
+        87.5,
+        100.0
+      ],
+      [
+        75.0,
+        91.67,
+        100.0,
+        87.5,
+        100.0,
+        91.67
+      ]
+    ]
+  }
+}
