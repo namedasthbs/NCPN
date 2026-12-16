@@ -112,13 +112,24 @@ class BoundedSkillMemoryGateV24:
         """
         Versioned skill invalidation (Finding 8): when a tool's API doc/policy version changes
         (e.g., issue_refund v1 -> v2), remove its stale consolidated prototype from M_LTM and
-        place the updated doc examples into M_epi so traffic immediately routes to 7B+RAG!
+        place the updated doc examples into M_epi so traffic immediately routes to teacher+RAG!
         """
         existed = tool_name in self.ltm
         if existed:
             del self.ltm[tool_name]
         self.epi_keys = new_doc_embs.clone() if self.epi_keys is None else torch.cat([self.epi_keys, new_doc_embs], dim=0)
         return existed
+
+    def invalidate_tools(self, tool_doc_embs: Dict[str, torch.Tensor]) -> List[str]:
+        """
+        Generic multi-tool atomic invalidation: demotes any set of tools from M_LTM
+        simultaneously and registers their updated doc examples into M_epi.
+        """
+        demoted: List[str] = []
+        for tool_name, doc_embs in tool_doc_embs.items():
+            if self.invalidate_tool_for_policy_update(tool_name, doc_embs):
+                demoted.append(tool_name)
+        return demoted
 
     def consolidate_wave_teacher_labeled(
         self,
@@ -237,6 +248,28 @@ class GlobalByteCappedReplay:
 
     def all_pairs(self) -> List[Tuple[str, str]]:
         return [p for plist in self.by_wave.values() for p in plist]
+
+    def purge_tools(self, tool_names: List[str]) -> int:
+        """
+        Generic multi-tool replay purge: removes any cached replay traces whose target JSON
+        invokes one of `tool_names` so stale policy versions cannot contaminate sleep replay.
+        """
+        target_set = set(tool_names)
+        purged = 0
+        for wid, plist in list(self.by_wave.items()):
+            kept = []
+            for q, ans in plist:
+                try:
+                    parsed = json.loads(ans)
+                    tname = parsed.get("tool")
+                except Exception:
+                    tname = None
+                if tname in target_set:
+                    purged += 1
+                else:
+                    kept.append((q, ans))
+            self.by_wave[wid] = kept
+        return purged
 
 
 # =============================================================================
