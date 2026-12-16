@@ -1,0 +1,337 @@
+{
+  "teacher_model": "gemini-4-neon",
+  "student_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "mps",
+  "total_wall_s": 76.17,
+  "public_transfer": {
+    "retail_messy": {
+      "n": 61,
+      "db_hash_pct": 91.8,
+      "wilson_95_ci_pct": [
+        82.21,
+        96.45
+      ],
+      "live_exec_ok_pct": 98.36,
+      "prior_qwen7b_baseline_pct": 14.29,
+      "ledger": {
+        "name": "ncpn_v25_retail_messy",
+        "n": 61,
+        "accuracy_pct": 91.8,
+        "wilson_95_ci_pct": [
+          82.21,
+          96.45
+        ],
+        "fast_student_pct": 0.0,
+        "pre_escalate_pct": 100.0,
+        "post_escalate_pct": 0.0,
+        "teacher_call_pct": 100.0,
+        "tokens_per_req": {
+          "gate_prefill": 379.9,
+          "student_prompt": 0.0,
+          "student_completion": 0.0,
+          "teacher_prompt": 799.9,
+          "teacher_completion": 39.5,
+          "total_teacher": 839.4
+        },
+        "latency_ms": {
+          "mean": 680.53,
+          "p50": 680.35,
+          "p95": 680.56
+        },
+        "compile_wall_s": 0.0,
+        "pricing_tiers": {
+          "flash_tier": {
+            "label": "Flash ($0.30 / $2.50 per 1M)",
+            "serving_usd_per_1k_req": 0.3388,
+            "compile_total_usd": 0.0,
+            "compile_teacher_usd": 0.0,
+            "compile_gpu_usd": 0.0
+          },
+          "pro_neon_tier": {
+            "label": "Pro/Neon ($1.25 / $10.00 per 1M)",
+            "serving_usd_per_1k_req": 1.395,
+            "compile_total_usd": 0.0,
+            "compile_teacher_usd": 0.0,
+            "compile_gpu_usd": 0.0
+          },
+          "frontier_tier": {
+            "label": "Frontier ($2.50 / $15.00 per 1M)",
+            "serving_usd_per_1k_req": 2.5924,
+            "compile_total_usd": 0.0,
+            "compile_teacher_usd": 0.0,
+            "compile_gpu_usd": 0.0
+          }
+        }
+      }
+    },
+    "airline_messy": {
+      "n": 15,
+      "db_hash_pct": 66.67,
+      "wilson_95_ci_pct": [
+        41.71,
+        84.82
+      ],
+      "live_exec_ok_pct": 100.0,
+      "ledger": {
+        "name": "ncpn_v25_airline_messy",
+        "n": 15,
+        "accuracy_pct": 66.67,
+        "wilson_95_ci_pct": [
+          41.71,
+          84.82
+        ],
+        "fast_student_pct": 0.0,
+        "pre_escalate_pct": 100.0,
+        "post_escalate_pct": 0.0,
+        "teacher_call_pct": 100.0,
+        "tokens_per_req": {
+          "gate_prefill": 323.6,
+          "student_prompt": 0.0,
+          "student_completion": 0.0,
+          "teacher_prompt": 803.6,
+          "teacher_completion": 59.4,
+          "total_teacher": 863.0
+        },
+        "latency_ms": {
+          "mean": 952.8,
+          "p50": 947.12,
+          "p95": 970.76
+        },
+        "compile_wall_s": 0.0,
+        "pricing_tiers": {
+          "flash_tier": {
+            "label": "Flash ($0.30 / $2.50 per 1M)",
+            "serving_usd_per_1k_req": 0.4199,
+            "compile_total_usd": 0.0,
+            "compile_teacher_usd": 0.0,
+            "compile_gpu_usd": 0.0
+          },
+          "pro_neon_tier": {
+            "label": "Pro/Neon ($1.25 / $10.00 per 1M)",
+            "serving_usd_per_1k_req": 1.6288,
+            "compile_total_usd": 0.0,
+            "compile_teacher_usd": 0.0,
+            "compile_gpu_usd": 0.0
+          },
+          "frontier_tier": {
+            "label": "Frontier ($2.50 / $15.00 per 1M)",
+            "serving_usd_per_1k_req": 2.9303,
+            "compile_total_usd": 0.0,
+            "compile_teacher_usd": 0.0,
+            "compile_gpu_usd": 0.0
+          }
+        }
+      }
+    },
+    "combined_public_transfer": {
+      "n": 76,
+      "db_hash_pct": 86.84,
+      "wilson_95_ci_pct": [
+        77.45,
+        92.69
+      ]
+    }
+  },
+  "policy_shift_5shapes": {
+    "per_shape": {
+      "threshold_decrease": {
+        "tools": [
+          "issue_refund"
+        ],
+        "n_eval": 20,
+        "verified_train_traces": 16,
+        "stale_student_pct": 0.0,
+        "day0_gemini4neon_pct": 100.0,
+        "post_sleep_ncpn_pct": 100.0,
+        "post_sleep_fast_student_pct": 60.0
+      },
+      "threshold_increase": {
+        "tools": [
+          "scale_service"
+        ],
+        "n_eval": 20,
+        "verified_train_traces": 16,
+        "stale_student_pct": 0.0,
+        "day0_gemini4neon_pct": 100.0,
+        "post_sleep_ncpn_pct": 100.0,
+        "post_sleep_fast_student_pct": 100.0
+      },
+      "rule_reversal": {
+        "tools": [
+          "freeze_card"
+        ],
+        "n_eval": 20,
+        "verified_train_traces": 16,
+        "stale_student_pct": 0.0,
+        "day0_gemini4neon_pct": 100.0,
+        "post_sleep_ncpn_pct": 100.0,
+        "post_sleep_fast_student_pct": 100.0
+      },
+      "schema_change": {
+        "tools": [
+          "flag_coldchain_breach"
+        ],
+        "n_eval": 20,
+        "verified_train_traces": 16,
+        "stale_student_pct": 0.0,
+        "day0_gemini4neon_pct": 100.0,
+        "post_sleep_ncpn_pct": 100.0,
+        "post_sleep_fast_student_pct": 100.0
+      },
+      "multi_tool_atomic": {
+        "tools": [
+          "scale_service",
+          "file_sar_alert"
+        ],
+        "n_eval": 20,
+        "verified_train_traces": 16,
+        "stale_student_pct": 0.0,
+        "day0_gemini4neon_pct": 100.0,
+        "post_sleep_ncpn_pct": 100.0,
+        "post_sleep_fast_student_pct": 90.0
+      }
+    },
+    "aggregate_n": 100,
+    "stale_aggregate_pct": 0.0,
+    "day0_aggregate_pct": 100.0,
+    "post_sleep_aggregate_pct": 100.0,
+    "post_sleep_wilson_95_ci_pct": [
+      96.3,
+      100.0
+    ],
+    "mcnemar_post_sleep_vs_stale": {
+      "b_a_only": 100,
+      "c_b_only": 0,
+      "p_value": 0.0,
+      "method": "chi2_cc"
+    },
+    "ncpn_ledger": {
+      "name": "ncpn_v25_post_sleep_5shapes",
+      "n": 100,
+      "accuracy_pct": 100.0,
+      "wilson_95_ci_pct": [
+        96.3,
+        100.0
+      ],
+      "fast_student_pct": 90.0,
+      "pre_escalate_pct": 0.0,
+      "post_escalate_pct": 10.0,
+      "teacher_call_pct": 10.0,
+      "tokens_per_req": {
+        "gate_prefill": 14.5,
+        "student_prompt": 29.9,
+        "student_completion": 26.8,
+        "teacher_prompt": 7.0,
+        "teacher_completion": 2.7,
+        "total_teacher": 9.7
+      },
+      "latency_ms": {
+        "mean": 131.37,
+        "p50": 62.27,
+        "p95": 746.95
+      },
+      "compile_wall_s": 61.93,
+      "pricing_tiers": {
+        "flash_tier": {
+          "label": "Flash ($0.30 / $2.50 per 1M)",
+          "serving_usd_per_1k_req": 0.016,
+          "compile_total_usd": 0.0139,
+          "compile_teacher_usd": 0.007,
+          "compile_gpu_usd": 0.0069
+        },
+        "pro_neon_tier": {
+          "label": "Pro/Neon ($1.25 / $10.00 per 1M)",
+          "serving_usd_per_1k_req": 0.0431,
+          "compile_total_usd": 0.0352,
+          "compile_teacher_usd": 0.0284,
+          "compile_gpu_usd": 0.0069
+        },
+        "frontier_tier": {
+          "label": "Frontier ($2.50 / $15.00 per 1M)",
+          "serving_usd_per_1k_req": 0.0654,
+          "compile_total_usd": 0.0529,
+          "compile_teacher_usd": 0.046,
+          "compile_gpu_usd": 0.0069
+        }
+      }
+    },
+    "teacher_always_ledger": {
+      "name": "gemini4neon_always_5shapes",
+      "n": 100,
+      "accuracy_pct": 100.0,
+      "wilson_95_ci_pct": [
+        96.3,
+        100.0
+      ],
+      "fast_student_pct": 0.0,
+      "pre_escalate_pct": 0.0,
+      "post_escalate_pct": 0.0,
+      "teacher_call_pct": 100.0,
+      "tokens_per_req": {
+        "gate_prefill": 0.0,
+        "student_prompt": 0.0,
+        "student_completion": 0.0,
+        "teacher_prompt": 69.3,
+        "teacher_completion": 26.9,
+        "total_teacher": 96.2
+      },
+      "latency_ms": {
+        "mean": 680.0,
+        "p50": 680.0,
+        "p95": 680.0
+      },
+      "compile_wall_s": 0.0,
+      "pricing_tiers": {
+        "flash_tier": {
+          "label": "Flash ($0.30 / $2.50 per 1M)",
+          "serving_usd_per_1k_req": 0.088,
+          "compile_total_usd": 0.0,
+          "compile_teacher_usd": 0.0,
+          "compile_gpu_usd": 0.0
+        },
+        "pro_neon_tier": {
+          "label": "Pro/Neon ($1.25 / $10.00 per 1M)",
+          "serving_usd_per_1k_req": 0.3555,
+          "compile_total_usd": 0.0,
+          "compile_teacher_usd": 0.0,
+          "compile_gpu_usd": 0.0
+        },
+        "frontier_tier": {
+          "label": "Frontier ($2.50 / $15.00 per 1M)",
+          "serving_usd_per_1k_req": 0.5765,
+          "compile_total_usd": 0.0,
+          "compile_teacher_usd": 0.0,
+          "compile_gpu_usd": 0.0
+        }
+      }
+    },
+    "tco_breakeven": {
+      "flash_tier": {
+        "label": "Flash ($0.30 / $2.50 per 1M)",
+        "ncpn_usd_per_1k": 0.016,
+        "teacher_usd_per_1k": 0.088,
+        "serving_cost_reduction_pct": 81.82,
+        "compile_usd": 0.0139,
+        "breakeven_requests_N_star": 194
+      },
+      "pro_neon_tier": {
+        "label": "Pro/Neon ($1.25 / $10.00 per 1M)",
+        "ncpn_usd_per_1k": 0.0431,
+        "teacher_usd_per_1k": 0.3555,
+        "serving_cost_reduction_pct": 87.88,
+        "compile_usd": 0.0352,
+        "breakeven_requests_N_star": 113
+      },
+      "frontier_tier": {
+        "label": "Frontier ($2.50 / $15.00 per 1M)",
+        "ncpn_usd_per_1k": 0.0654,
+        "teacher_usd_per_1k": 0.5765,
+        "serving_cost_reduction_pct": 88.66,
+        "compile_usd": 0.0529,
+        "breakeven_requests_N_star": 104
+      }
+    },
+    "ltm_state_bytes": 21544,
+    "replay_bytes": 10175
+  }
+}
