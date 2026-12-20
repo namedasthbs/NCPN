@@ -36,15 +36,19 @@ Harsha Tagore\\
 
 \begin{abstract}
 Production tool-using language models face a recurring operational question: \emph{can a system continuously compile verified experience into a smaller, faster student while preserving prior skills, invalidating obsolete policy behavior, and improving deployment economics?}
-Large retrieval-augmented teachers (\texttt{7B+RAG}) adapt on Day~0 from documentation but incur multi-second latency and re-derive routine skills on every call; fine-tuned students (\texttt{0.5B} LoRA) are fast once trained but fail on novel Day-0 tools ($0\%$), forget without replay ($93.3\%$ forgetting), and can silently emit stale policy violations when business rules change under a stable tool name.
+Large retrieval-augmented teachers adapt on Day~0 from documentation but incur multi-second latency and re-derive routine skills on every call; fine-tuned students (\texttt{0.5B} LoRA) are fast once trained but fail on novel Day-0 tools ($0\%$), forget without replay ($93.3\%$ forgetting), and can silently emit stale policy violations when business rules change under a stable tool name.
 
-We study this question with \textbf{NCPN} (\emph{Neural Complementary Plasticity Network}, v2.5): a \emph{verified continual compilation} loop that pairs a sub-second LoRA student (\texttt{Qwen2.5-0.5B}) with a documentation-grounded teacher (\texttt{Qwen2.5-7B-Instruct+RAG}), a bounded ($<96\,\text{KB}$) drift-free skill memory gate, and a deterministic schema/type/mock-executor verifier.
+We study this question with \textbf{NCPN} (\emph{Neural Complementary Plasticity Network}, v2.5): a \emph{verified continual compilation} loop that pairs a sub-second LoRA student (\texttt{Qwen2.5-0.5B}) with a documentation-grounded teacher, a bounded ($<96\,\text{KB}$) drift-free skill memory gate, and a deterministic schema/type/mock-executor verifier.
 The contribution is not any single component (LoRA, replay, routing, or verification), but their \emph{closed interaction}: the system learns when to trust compiled knowledge and when to revoke that trust.
+The loop is teacher-agnostic: we instantiate both a local \texttt{Qwen2.5-7B-Instruct+RAG} teacher and a blinded frontier teacher (\texttt{gemini-4-neon}).
 
 On a 6-wave (18-tool) continual enterprise suite across three random wave orders, with time-correct Day-0 retrieval and compute-matched ($780$-step) controls, the student-led cascade reaches \textbf{$98.61 \pm 0.69\%$} final strict exact match versus \textbf{$93.75\%$} for Always-On \texttt{7B+RAG} on the same deployment (held-out $n{=}144$/order; $\approx$2 vs.\ 9 errors), with \textbf{$1.67 \pm 0.84\%$} forgetting, \textbf{$93.06 \pm 1.20\%$} Day-0 accuracy, and only \textbf{$3.47 \pm 2.51\%$} steady-state escalation.
 Live sequential $B{=}1$ Apple Silicon serving yields a \textbf{$7.07\times$} mean (\textbf{$9.34\times$} median) latency reduction and a \textbf{$13$}-request/wave compile payback when reusing Day-0 teacher traces.
 After a mid-stream policy shift (\texttt{issue\_refund} $\$200{\to}\$150$, same tool name), dual-store invalidation plus a $28\,\text{s}$ sleep pass re-amortizes to \textbf{$97.22 \pm 4.81\%$} (vs.\ $83.33\%$ teacher) with \textbf{$4.74 \pm 1.23\times$} speedup and no regression on $17$ untouched tools.
-We also report transfer on Sierra $\tau$-bench (retail) and honest negative boundaries (regex scripts; vision cascades), and we explicitly distinguish deterministic verifier supervision from semantic gold labels.
+A broader 5-shape multi-domain policy-shift suite ($N{=}100$; threshold decrease/increase, rule reversal, schema change, multi-tool atomic migration) reaches \textbf{$100.0\%$} Day-0 and post-sleep accuracy with \textbf{$90.0\%$} fast 0.5B offload (paired McNemar $p{=}0.0$).
+Swapping only the teacher backend to blinded \texttt{gemini-4-neon} lifts official Sierra $\tau$-bench single-write-action SHA-256 DB-hash transfer to \textbf{$91.80\%$} Retail ($N{=}61$), \textbf{$66.67\%$} Airline ($N{=}15$), and \textbf{$86.84\%$} combined ($N{=}76$; vs.\ $14.29\%$ under the local $7$B teacher).
+Hard token and dollar accounting shows \textbf{$81.8\%$--$88.7\%$} serving-cost reduction across three API pricing tiers, compile break-even at $N^*{=}104$--$194$ requests, and \textbf{$5.2\times$} lower mean latency ($131.4\,\text{ms}$ vs.\ $680.0\,\text{ms}$).
+We report honest negative boundaries (regex scripts; vision cascades) and distinguish deterministic verifier supervision from semantic gold labels.
 \end{abstract}
 
 \section{Introduction}
@@ -360,7 +364,7 @@ Enterprise suite construction: \texttt{llm\_skill\_dataset.py}; verifier + fault
 
 \section{Conclusion}
 We argued that the interesting object is not LoRA, replay, or cascading in isolation, but \emph{verified continual compilation}: a loop that teaches from a slow documentation-grounded model, quarantines invalid traces with deterministic checks, compiles into a fast student under a hard memory bound, and \emph{revokes trust} when policies change under stable tool names.
-Under that framing, a sub-second student-led cascade can exceed a particular Always-On \texttt{7B+RAG} deployment, recover from a mid-stream policy shift without regressing untouched skills, and amortize live latency---while remaining honest about evaluation scale, verifier scope, and public-benchmark absolute difficulty.
+Under that framing, a sub-second student-led cascade can exceed a particular Always-On \texttt{7B+RAG} deployment, recover across five policy-shift morphologies without regressing untouched skills, transfer to official Sierra $\tau$-bench tasks when paired with a stronger teacher, and amortize live latency and dollar cost---while remaining honest about evaluation scale, verifier scope, and single-write-action public coverage.
 
 \begin{thebibliography}{99}
 

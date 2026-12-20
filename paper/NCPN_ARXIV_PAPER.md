@@ -9,7 +9,8 @@
 
 **Reproducible artifacts**
 - Multi-order + Wave-6: `ncpn/eval_v25_multiorder_and_wave6.py` → `results/results_v25_llm_multiorder.json`
-- τ-bench transfer: `ncpn/eval_tau_bench_ncpn.py` → `results/results_tau_bench_ncpn.json`
+- Public transfer + 5-shape + TCO: `ncpn/eval_v25_public_gemini.py` → `results/results_v25_public_gemini.json`
+- τ-bench (local 7B teacher): `ncpn/eval_tau_bench_ncpn.py` → `results/results_tau_bench_ncpn.json`
 - Older rigor/audit/vision JSON: `archive/results/`
 
 ---
@@ -18,7 +19,7 @@
 
 Production tool-using LMs face: *can a system continuously compile verified experience into a smaller, faster student while preserving prior skills, invalidating obsolete policy behavior, and improving deployment economics?*
 
-**NCPN v2.5** is a verified continual compilation loop (0.5B LoRA student + 7B+RAG teacher + bounded drift-free memory + deterministic schema/type/mock-executor verifier). The contribution is the **closed interaction**—when to trust compiled knowledge and when to revoke it—not LoRA/replay/routing alone.
+**NCPN v2.5** is a verified continual compilation loop (0.5B LoRA student + documentation-grounded teacher + bounded drift-free memory + deterministic schema/type/mock-executor verifier). The contribution is the **closed interaction**—when to trust compiled knowledge and when to revoke it—not LoRA/replay/routing alone. The loop is teacher-agnostic (local Qwen2.5-7B+RAG and blinded Gemini 4 Neon).
 
 **Headline (enterprise suite, 3 wave orders, time-correct RAG, matched 780 steps)**
 - Final EM **98.61 ± 0.69%** vs Always-On 7B+RAG **93.75%** (held-out n=144/order; ~2 vs ~9 errors)
@@ -26,7 +27,12 @@ Production tool-using LMs face: *can a system continuously compile verified expe
 - Live B=1 MPS: **7.07×** mean / **9.34×** median; payback **13** req/wave (Day-0 trace reuse)
 - Policy shift `$200→$150`: post-sleep **97.22 ± 4.81%** vs teacher **83.33%**; **4.74×** latency; no regression on 17 untouched tools
 
-**Claim hygiene:** better-than-*this*-teacher-deployment via curated quarantine—not stronger 0.5B reasoning. Verifier = deterministic supervision, not semantic gold. τ-bench shows the loop transfers; absolute messy-dialog scores stay low/teacher-matched.
+**Headline (Gemini 4 Neon teacher)**
+- 5-shape policy suite (N=100): **100%** Day-0 / post-sleep, **90%** fast 0.5B offload (McNemar p=0.0)
+- Sierra τ-bench (N=76, official SHA-256 DB hash): **91.80%** Retail, **66.67%** Airline, **86.84%** combined (vs 14.29% under local 7B)
+- Hard TCO: **81.8%–88.7%** serving-cost reduction; break-even **N\*=104–194**; **5.2×** latency (131.4 ms vs 680.0 ms)
+
+**Claim hygiene:** better-than-*this*-Always-On-teacher-deployment via curated quarantine—not stronger 0.5B reasoning or super-teacher accuracy. Verifier = deterministic supervision, not semantic gold. Public transfer is teacher-bounded and currently single-write-action.
 
 ---
 
