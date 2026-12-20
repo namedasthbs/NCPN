@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use NCPN, its findings, methods, or results, please cite this work."
+title: "Learning While Sleeping: Verified Continual Compilation for Efficient and Adaptive Tool-Using Language Models"
+authors:
+  - family-names: Tagore
+    given-names: Harsha
+version: "2.5"
+date-released: "2026-12-16"
+license: "LicenseRef-NCPN-Research-NonCommercial"
+repository-code: "https://github.com/namedasthbs/NCPN"
+url: "https://github.com/namedasthbs/NCPN"
+type: software
+keywords:
+  - continual learning
+  - tool-using language models
+  - verified compilation
+  - policy invalidation
+  - model cascading
+  - distillation
+abstract: >-
+  NCPN v2.5 is a verified continual compilation loop that pairs a sub-second
+  LoRA student with a documentation-grounded teacher, a bounded drift-free
+  skill memory gate, and a deterministic verifier. The system compiles
+  verified experience into a cheap specialist, escalates on novelty, and
+  revokes trust when policies change under stable tool names.
+preferred-citation:
+  type: article
+  title: "Learning While Sleeping: Verified Continual Compilation for Efficient and Adaptive Tool-Using Language Models"
+  authors:
+    - family-names: Tagore
+      given-names: Harsha
+  year: 2026
+  month: 12
+  version: "2.5"
+  url: "https://github.com/namedasthbs/NCPN"
+  notes: "NCPN v2.5 systems preprint. Cite the arXiv version once assigned."

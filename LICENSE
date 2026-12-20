@@ -1,0 +1,44 @@
+NCPN Research Non-Commercial License
+Copyright (c) 2026 Harsha Tagore. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software, associated documentation files, datasets, evaluation
+artifacts, and paper manuscript materials (the "Work"), to use, copy, and
+modify the Work solely for non-commercial academic research and educational
+purposes, subject to the following conditions:
+
+1. Citation Required.
+   Any publication, preprint, report, presentation, product documentation,
+   blog post, or other public use of the Work, its findings, methods,
+   experimental results, figures, or derived ideas must cite the Work using
+   the citation metadata in CITATION.cff (or an equivalent BibTeX entry for
+   the paper "Learning While Sleeping: Verified Continual Compilation for
+   Efficient and Adaptive Tool-Using Language Models").
+
+2. Non-Commercial Use Only.
+   The Work may not be used, in whole or in part, for commercial purposes
+   without prior written permission from the copyright holder. Commercial
+   purposes include, without limitation: selling the Work; incorporating the
+   Work into a paid product or service; using the Work to train, evaluate, or
+   operate commercial models or agent systems; or providing consulting
+   services that redistribute substantial portions of the Work.
+
+3. No Sublicensing or Redistribution for Commercial Use.
+   Redistribution of the Work (modified or unmodified) is permitted only
+   under this same license, and only for non-commercial academic research
+   and educational purposes. You may not sublicense the Work under terms
+   that weaken these restrictions.
+
+4. Attribution Notice.
+   All copies or substantial portions of the Work must retain this copyright
+   notice, this license text, and a clear attribution to the original author.
+
+5. No Warranty.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+   ARISING FROM THE USE OF THE WORK.
+
+For commercial licensing inquiries, contact the copyright holder via the
+contact information listed in CITATION.cff / the paper author block.

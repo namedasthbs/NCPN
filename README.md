@@ -4,6 +4,8 @@
 
 [![Version](https://img.shields.io/badge/version-2.5-1F6F6A)](VERSION)
 [![Paper](https://img.shields.io/badge/paper-arXiv%20ready-5B7C99)](paper/ncpn_arxiv.pdf)
+[![License](https://img.shields.io/badge/license-Research%20Non--Commercial-8B5E3C)](LICENSE)
+[![Citation](https://img.shields.io/badge/cite-CITATION.cff-5B7C99)](CITATION.cff)
 
 > Teach with an expensive documentation-grounded teacher → **verify & quarantine** → **sleep-compile** into a cheap specialist → serve fast → **revoke & recompile** when policy drifts.
 
@@ -108,6 +110,8 @@ Claim hygiene / evidence checklist: [`EVIDENCE_GAPS.md`](EVIDENCE_GAPS.md)
 
 ```
 VERSION                 # MAJOR / MINOR — source of truth
+LICENSE                 # Research Non-Commercial + citation required
+CITATION.cff            # GitHub "Cite this repository" metadata
 README.md               # you are here
 ncpn/                   # current code (version.py loads VERSION)
 paper/                  # arXiv-ready manuscript + PDF
@@ -138,10 +142,27 @@ Eval / teacher-cache regeneration scripts live under `ncpn/` (`eval_v25_multiord
 
 ## Citation
 
-If you use this work, cite the preprint in [`paper/`](paper/) (*Learning While Sleeping: Verified Continual Compilation for Efficient and Adaptive Tool-Using Language Models*, NCPN v2.5).
+If you use this repository, its findings, methods, or results, **you must cite** this work (see [`LICENSE`](LICENSE) and [`CITATION.cff`](CITATION.cff)). GitHub also exposes a **Cite this repository** button from `CITATION.cff`.
+
+```bibtex
+@article{tagore2026ncpn,
+  title   = {Learning While Sleeping: Verified Continual Compilation for Efficient and Adaptive Tool-Using Language Models},
+  author  = {Tagore, Harsha},
+  year    = {2026},
+  note    = {NCPN v2.5 systems preprint. https://github.com/namedasthbs/NCPN},
+}
+```
+
+Replace the `note` field with the arXiv ID once the preprint is posted.
 
 ---
 
-## License / status
+## License
 
-Independent research preprint package. See [`paper/ARXIV_SUBMISSION.md`](paper/ARXIV_SUBMISSION.md) for upload notes. Choose a license on the GitHub repo settings if you have not already.
+**Research Non-Commercial** — see [`LICENSE`](LICENSE).
+
+- Free for non-commercial academic research and education.
+- **Citation required** for any public use of the code, methods, results, or findings.
+- Commercial use requires prior written permission from the copyright holder.
+
+arXiv upload notes: [`paper/ARXIV_SUBMISSION.md`](paper/ARXIV_SUBMISSION.md) (prefer **CC BY-NC-ND 4.0** for the manuscript).

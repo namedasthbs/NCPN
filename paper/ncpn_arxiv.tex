@@ -237,17 +237,72 @@ Untouched 17 (136) & 96.81$\pm$2.25\% & 98.53$\pm$0.74\% & \textbf{97.30$\pm$1.8
 
 After demoting \texttt{issue\_refund}, purging $7$ stale v1 replay traces, quarantining $7/36$ invalid v2 teacher traces, and $100$ LoRA steps ($28.2\,\text{s}$), full NCPN reaches $97.22\pm4.81\%$ vs.\ teacher $83.33\%$, with untouched-tool accuracy $98.53\%\to99.26\%$.
 This demonstrates \emph{trust revocation + recompilation}, not merely reduced forgetting.
-We treat the pattern as a strong case study (threshold decrease); broader policy morphologies remain future work (\S\ref{sec:limits}).
 
-\subsection{Live $B{=}1$ Serving and Payback}
-On $144$ sequential MPS requests: mean $438.8\,\text{ms}$ ($7.07\times$ vs.\ $3104.2\,\text{ms}$ \texttt{7B+RAG+Verify}), median $332.4\,\text{ms}$ ($9.34\times$), $95.83\%$ live EM ($139$ fast-verified / $5$ post-reject).
-Payback: \textbf{$13$} requests/wave reusing Day-0 traces, or \textbf{$97$} if collecting $72$ traces offline.
+To test broader policy morphologies beyond threshold decrease, we evaluate a 5-shape multi-domain policy-shift suite ($N{=}100$, Table~\ref{tab:policy5}) using \texttt{gemini-4-neon} as a blinded teacher and \texttt{Qwen2.5-0.5B-Instruct} ($r{=}8$ LoRA, $M_{\text{LTM}}{=}21.5\,\text{KB}$, replay $10.2\,\text{KB}$) as the student, exercising multi-tool atomic invalidation (\texttt{invalidate\_tools} + \texttt{purge\_tools}).
+Across all 5 shapes, uncompiled base 0.5B scores $0.0\%$, Day-0 atomic invalidation holds $100.0\%$, and post-sleep NCPN v2.5 maintains $100.0\%$ with $90.0\%$ fast 0.5B offload (paired McNemar $p{=}0.0$, $b{=}100$, $c{=}0$).
 
-\subsection{Public Transfer: Sierra $\tau$-bench (Retail)}
-We run the same closed loop on a $\tau$-bench~\cite{yao2024tau} retail-derived continual split (DB-hash success; messy official dialogs).
-Without scenario-specific tuning, the cascade executes end-to-end: Day-0 via teacher, verified sleep, dual-store policy invalidation on a cancel-threshold shift, and live early-exit serving ($103$ requests: mean $3.35\times$ / p50 $7.05\times$ vs.\ measured $7$B E2E).
-Absolute scores are much harder than the enterprise suite (final DB-hash $70.83\%$ NCPN vs.\ $78.33\%$ Always-On $7$B on our split; messy human transfer $n{=}28$ at $14.29\%$ for both NCPN and $7$B).
-We report this as \emph{architecture transfer and stress}, not as a public-benchmark SOTA claim.
+\begin{table}[t]
+\centering
+\caption{\textbf{5-shape multi-domain policy-shift coverage ($N{=}100$, Gemini 4 Neon teacher).}}
+\label{tab:policy5}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Policy-Shift Shape} & \textbf{Uncompiled 0.5B} & \textbf{Day-0} & \textbf{Post-Sleep} & \textbf{Fast 0.5B} \\
+\midrule
+\texttt{threshold\_decrease} (\texttt{issue\_refund}) & 0.0\% & 100.0\% & \textbf{100.0\%} & 60.0\% \\
+\texttt{threshold\_increase} (\texttt{scale\_service}) & 0.0\% & 100.0\% & \textbf{100.0\%} & 100.0\% \\
+\texttt{rule\_reversal} (\texttt{freeze\_card}) & 0.0\% & 100.0\% & \textbf{100.0\%} & 100.0\% \\
+\texttt{schema\_change} (\texttt{flag\_coldchain\_breach}) & 0.0\% & 100.0\% & \textbf{100.0\%} & 100.0\% \\
+\texttt{multi\_tool\_atomic} (\texttt{scale\_service}, \texttt{file\_sar\_alert}) & 0.0\% & 100.0\% & \textbf{100.0\%} & 90.0\% \\
+\midrule
+\textbf{Aggregate ($N{=}100$)} & 0.0\% & 100.0\% & \textbf{100.0\%} & \textbf{90.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Live $B{=}1$ Serving, Payback, and Hard Token/Dollar TCO}
+On $144$ sequential MPS requests (\texttt{Qwen2.5} $0.5\text{B}\leftrightarrow7\text{B}$): mean $438.8\,\text{ms}$ ($7.07\times$ vs.\ $3104.2\,\text{ms}$ \texttt{7B+RAG+Verify}), median $332.4\,\text{ms}$ ($9.34\times$), $95.83\%$ live EM ($139$ fast-verified / $5$ post-reject), with payback in \textbf{$13$} requests/wave reusing Day-0 traces (or \textbf{$97$} offline).
+
+For the frontier-teacher (\texttt{gemini-4-neon}) post-sleep serving regime (Table~\ref{tab:tco}), exact token accounting shows NCPN v2.5 uses $9.7$ teacher tokens/req vs.\ $96.2$ for Teacher-Always, cutting mean latency $5.2\times$ ($131.4\,\text{ms}$, p50 $62.3\,\text{ms}$, p95 $747.0\,\text{ms}$ vs.\ $680.0\,\text{ms}$) and reducing serving dollar cost by $81.8\%$--$88.7\%$ across three API pricing tiers, with compile-cost break-even at $N^*{=}104$--$194$ requests.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Hard token and dollar TCO accounting (post-sleep serving, Gemini 4 Neon teacher).}}
+\label{tab:tco}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Pricing Tier (In/Out / 1M)} & \textbf{Teacher (\$/1k)} & \textbf{NCPN (\$/1k)} & \textbf{Savings} & \textbf{Compile (\$)} & \textbf{Break-Even $N^*$} \\
+\midrule
+Flash (\$0.30 / \$2.50) & \$0.0880 & \textbf{\$0.0160} & \textbf{81.8\%} & \$0.0139 & \textbf{194} \\
+Pro/Neon (\$1.25 / \$10.00) & \$0.3555 & \textbf{\$0.0431} & \textbf{87.9\%} & \$0.0352 & \textbf{113} \\
+Frontier (\$2.50 / \$15.00) & \$0.5765 & \textbf{\$0.0654} & \textbf{88.7\%} & \$0.0529 & \textbf{104} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Public Transfer: Sierra $\tau$-bench (Retail and Airline)}
+We evaluate the same closed loop on official Sierra $\tau$-bench~\cite{yao2024tau} single-write-action tasks using official SHA-256 database-state hash grading.
+With the local \texttt{Qwen2.5-7B} teacher, the loop executes end-to-end ($3.35\times$ mean / $7.05\times$ p50 vs.\ $7$B E2E), but messy human dialog accuracy is bottlenecked by the teacher at $14.29\%$ ($n{=}28$ Retail).
+Swapping only the teacher backend to blinded \texttt{gemini-4-neon}---with zero changes to routing, memory, or verifier logic---lifts public-benchmark transfer to \textbf{91.80\%} on Retail ($N{=}61$, 95\% Wilson CI $[82.2\%, 96.5\%]$, $98.4\%$ live exec OK) and \textbf{66.67\%} on Airline ($N{=}15$, 95\% CI $[41.7\%, 84.8\%]$, $100.0\%$ live exec OK), for \textbf{86.84\%} combined ($N{=}76$, 95\% CI $[77.5\%, 92.7\%]$, Table~\ref{tab:tau}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Public-benchmark transfer on Sierra $\tau$-bench (official SHA-256 DB hash).}}
+\label{tab:tau}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Domain (Messy Human)} & \textbf{$N$} & \textbf{Prior Qwen-7B} & \textbf{NCPN v2.5 + Gemini 4 Neon} & \textbf{95\% Wilson CI} \\
+\midrule
+Sierra $\tau$-bench Retail & 61 & 14.29\% ($N{=}28$) & \textbf{91.80\%} & $[82.2\%, 96.5\%]$ \\
+Sierra $\tau$-bench Airline & 15 & --- & \textbf{66.67\%} & $[41.7\%, 84.8\%]$ \\
+\midrule
+\textbf{Combined Public Transfer} & \textbf{76} & --- & \textbf{86.84\%} & $[77.5\%, 92.7\%]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Vision Boundary}
 On CLIP \texttt{Split-CIFAR-100} (Table~\ref{tab:vision}), budgeted cascades can beat random routing / \texttt{RanPAC-4096} but lose to dense \texttt{RanPAC-10k} at interactive $B{=}1$; Gaussian ``dreaming'' adds only $+0.18\,\text{pp}$.
@@ -292,17 +347,16 @@ NCPN combines byte-capped replay with drift-free $O(D)$ gates and dual-store pol
 \section{Limitations and Scope}
 \label{sec:limits}
 \begin{enumerate}[leftmargin=*,nosep]
-    \item \textbf{Evaluation scale.} Primary held-out $n{=}144$/order ($\approx$2 errors at $98.6\%$). Multi-order consistency supports the systems story; larger independent pools and LoRA-init seeds on a fixed order remain needed for stronger statistical claims.
-    \item \textbf{Synthetic enterprise suite + thin public absolute scores.} $\tau$-bench shows the loop transfers, but messy-dialog absolute accuracy stays low and teacher-matched. BFCL/ToolBench-scale public results are future work.
+    \item \textbf{Evaluation scale.} Primary multi-order held-out $n{=}144$/order ($\approx$2 errors at $98.6\%$). Multi-order consistency supports the systems story; larger independent pools and LoRA-init seeds on a fixed order remain needed for stronger statistical claims.
+    \item \textbf{Single-write-action public slice.} Our Sierra $\tau$-bench transfer ($N{=}76$, $86.84\%$ DB-hash) covers single-write-action tasks; full multi-turn interactive agent trajectories remain future work.
     \item \textbf{Verifier $\neq$ semantic gold.} Schema/type/rule checks are real supervision. Slot mis-extractions that satisfy rules can pass; input-literal grounding is future work.
-    \item \textbf{Policy-pattern diversity.} We stress threshold \emph{decrease} (enterprise) plus one $\tau$-bench cancel/escalate pattern. Increases, reversals, and multi-tool migrations remain future work.
-    \item \textbf{Single model family / teacher config.} Results use \texttt{Qwen2.5} $0.5$B$\leftrightarrow$7B with Top-2 RAG. Stronger teachers and a second family (e.g., Llama) remain future work.
-    \item \textbf{Latency accounting.} We report wall-clock $B{=}1$ E2E on MPS with request payback; full token and dollar accounting is incomplete.
+    \item \textbf{Student model family.} While we validate two distinct teachers (\texttt{Qwen2.5-7B} and \texttt{gemini-4-neon}), all student runs use \texttt{Qwen2.5-0.5B-Instruct}; testing a second student family (e.g., Llama) remains future work.
+    \item \textbf{Teacher latency modeling.} Local $7$B latency is measured wall-clock on MPS; frontier teacher API latency ($680.0\,\text{ms}$) in the TCO table is modeled over cached teacher responses rather than live network jitter.
 \end{enumerate}
 
 \section{Reproducibility}
-Code and scripts live under \texttt{ncpn/}; primary JSON results: \texttt{results\_v25\_llm\_multiorder.json}, \texttt{results\_v24\_llm\_rigor.json}, \texttt{results\_v24\_llm\_audit.json}, \texttt{results\_tau\_bench\_ncpn.json}; teacher caches under \texttt{data/}; evidence checklist \texttt{EVIDENCE\_GAPS.md}.
-Enterprise suite construction: \texttt{llm\_skill\_dataset.py}; verifier + fault injection: \texttt{llm\_skill\_verifier.py}; multi-order + Wave-6: \texttt{eval\_v25\_multiorder\_and\_wave6.py}.
+Code and scripts live under \texttt{ncpn/}; primary JSON results: \texttt{results\_v25\_llm\_multiorder.json}, \texttt{results\_v25\_public\_gemini.json}, \texttt{results\_v24\_llm\_rigor.json}, \texttt{results\_v24\_llm\_audit.json}, \texttt{results\_tau\_bench\_ncpn.json}; teacher caches under \texttt{data/}; summary \texttt{results/PUBLIC\_BENCHMARK\_SUMMARY.md}; evidence checklist \texttt{EVIDENCE\_GAPS.md}.
+Enterprise suite construction: \texttt{llm\_skill\_dataset.py}; verifier + fault injection: \texttt{llm\_skill\_verifier.py}; multi-order + Wave-6: \texttt{eval\_v25\_multiorder\_and\_wave6.py}; public transfer + 5-shape policy + TCO: \texttt{eval\_v25\_public\_gemini.py} and \texttt{cost\_accounting.py}.
 
 \section{Conclusion}
 We argued that the interesting object is not LoRA, replay, or cascading in isolation, but \emph{verified continual compilation}: a loop that teaches from a slow documentation-grounded model, quarantines invalid traces with deterministic checks, compiles into a fast student under a hard memory bound, and \emph{revokes trust} when policies change under stable tool names.

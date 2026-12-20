@@ -15,7 +15,7 @@
 - **Title:** Learning While Sleeping: Verified Continual Compilation for Efficient and Adaptive Tool-Using Language Models  
 - **Primary category:** `cs.LG` (also consider `cs.AI`, `cs.CL`)  
 - **Comments line (optional):** Systems preprint. Verified continual compilation for tool-using LMs; multi-order enterprise suite + τ-bench transfer; honest limitations on n and policy diversity.  
-- **License:** Choose your preferred arXiv license (e.g. CC-BY-4.0)
+- **License:** Prefer **CC BY-NC-ND 4.0** (non-commercial, no derivatives) so others can read/cite the preprint without commercial reuse or silent rewrite of your text; keep code under the repo [`../LICENSE`](../LICENSE) (Research Non-Commercial + citation required).
 
 ## Abstract (paste-ready)
 

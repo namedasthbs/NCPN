@@ -52,8 +52,10 @@ Drift-free memory stores raw mean+variance per tool and re-centers online (avoid
 | Causal: no replay → replay | forgetting 93.3% → ~2.8% |
 | Causal: + post-verifier | Day-0 0% → ~92%; +~2.55pp final |
 | Wave-6 Policy-v2 | 97.22±4.81% vs teacher 83.33%; untouched 98.53→99.26% |
-| Live B=1 | 438.8ms mean vs 3104ms |
-| τ-bench retail | loop runs; final DB-hash 70.83% vs 7B 78.33%; messy n=28 both 14.29% |
+| 5-Shape Policy-Shift Suite (N=100, Gemini 4 Neon) | 0.0% base → 100.0% Day-0 → **100.0% Post-Sleep** (**90.0%** fast 0.5B; McNemar p=0.0) |
+| Live B=1 (Qwen 7B) | 438.8ms mean vs 3104ms |
+| Hard TCO (Gemini 4 Neon) | **81.8%–88.7%** cost reduction; break-even **N* = 104–194**; **131.4ms** vs 680.0ms (**5.2×**) |
+| Sierra τ-bench (N=76, Gemini 4 Neon) | **91.80%** Retail (N=61), **66.67%** Airline (N=15), **86.84%** combined (vs 14.29% Qwen-7B) |
 | Vision boundary | cascade loses to RanPAC-10k at B=1 |
 
 Wilson 95% CIs on a single n=144 pool for 98.6% vs 93.75% **overlap**; treat the gap as multi-order systems evidence, not classical single-pool significance.
@@ -61,11 +63,10 @@ Wilson 95% CIs on a single n=144 pool for 98.6% vs 93.75% **overlap**; treat the
 ## 4. Limitations (arXiv-honest)
 
 1. Held-out n=144/order; need larger pools + LoRA-init seeds  
-2. Synthetic enterprise primary; τ-bench absolute scores weak  
+2. Sierra τ-bench public transfer covers single-write-action tasks (N=76); multi-turn interactive loops remain future work  
 3. Verifier ≠ semantic gold  
-4. Few policy morphologies (mainly threshold decrease + one τ pattern)  
-5. Qwen-only teacher config  
-6. Request payback reported; token/$ incomplete  
+4. Two teachers validated (Qwen2.5-7B, Gemini 4 Neon), but student runs are Qwen2.5-0.5B only  
+5. Frontier teacher latency (680ms) in TCO is modeled over cached responses rather than live API network jitter  
 
 ## 5. Positioning
 
